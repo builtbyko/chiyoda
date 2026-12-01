@@ -9,6 +9,7 @@ const chunks = resolve(assets, "static/chunks");
 const maplibreDist = resolve("node_modules/maplibre-gl/dist");
 const maplibreWorkerFiles = ["maplibre-gl-worker.mjs", "maplibre-gl-shared.mjs"];
 const layerFiles = [
+  "special-urgent-areas.json",
   "towns.json",
   "zoning.json",
   "fire.json",

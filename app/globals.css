@@ -213,6 +213,13 @@ button {
   text-transform: uppercase;
 }
 
+.section-caption {
+  margin: -2px 0 7px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.45;
+}
+
 .close-panel {
   display: none;
   width: 34px;

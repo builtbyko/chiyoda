@@ -7,6 +7,7 @@ import { createLazyGeoJsonLoader } from "./lazyGeoJson";
 
 type AreaLayer = "population" | "daytime" | "landUse" | "zoning" | "fire" | "flood" | "none";
 type OverlayKey =
+  | "specialUrgentAreas"
   | "roads"
   | "urbanPlanningRoads"
   | "rail"
@@ -43,6 +44,7 @@ type GeoCollection = {
 };
 
 type DatasetKey =
+  | "specialUrgentAreas"
   | "towns"
   | "zoning"
   | "fire"
@@ -153,6 +155,7 @@ type Detail = {
 };
 
 const ROAD_LAYER_IDS = ["roads-casing", "roads-line", "roads-hit"];
+const SPECIAL_URGENT_AREA_LAYER_IDS = ["special-urgent-areas-fill", "special-urgent-areas-line", "special-urgent-areas-hit"];
 const URBAN_PLANNING_ROAD_LAYER_IDS = ["urban-planning-roads-casing", "urban-planning-roads-line", "urban-planning-roads-hit"];
 const RAIL_LAYER_IDS = ["rail-casing", "rail-line", "rail-hit", "stations", "station-core"];
 const STATION_ENTRANCE_LAYER_IDS = ["station-entrances-hit", "station-entrances-points"];
@@ -193,6 +196,7 @@ const DISTRICT_PLAN_SUBAREA_SOURCE = "https://tokei-gis2.chiyodatoshikei.jp/serv
 const AOMI_DISTRICT_PLAN_NAME = "臨海副都心青海地区";
 const AOMI_DISTRICT_PLAN_SOURCE = "https://www.city.koto.lg.jp/390111/machizukuri/toshi/chiku/kekaku/documents/toshikeikakutosyo_aomi.pdf";
 const PLANNING_MOVEMENT_SOURCE = "https://www.city.chiyoda.lg.jp/";
+const SPECIAL_URGENT_AREA_SOURCE = "https://www.chisou.go.jp/tiiki/toshisaisei/kinkyuseibi_list/index.html";
 
 const AREA_INTERACTIVE_LAYERS: Record<Exclude<AreaLayer, "none">, string[]> = {
   population: ["population-fill"],
@@ -204,6 +208,7 @@ const AREA_INTERACTIVE_LAYERS: Record<Exclude<AreaLayer, "none">, string[]> = {
 };
 
 const OVERLAY_INTERACTIVE_LAYERS: Partial<Record<OverlayKey, string[]>> = {
+  specialUrgentAreas: ["special-urgent-areas-hit"],
   roads: ["roads-hit"],
   urbanPlanningRoads: ["urban-planning-roads-hit"],
   rail: ["stations", "rail-hit"],
@@ -229,6 +234,7 @@ const OVERLAY_INTERACTIVE_LAYERS: Partial<Record<OverlayKey, string[]>> = {
 const EMPTY_COLLECTION: GeoCollection = { type: "FeatureCollection", features: [] };
 
 const DATASET_FILES: Record<DatasetKey, string> = {
+  specialUrgentAreas: "special-urgent-areas.json",
   towns: "towns.json",
   zoning: "zoning.json",
   fire: "fire.json",
@@ -258,6 +264,7 @@ const DATASET_FILES: Record<DatasetKey, string> = {
 };
 
 const DATASET_SOURCES: Record<DatasetKey, string> = {
+  specialUrgentAreas: "special-urgent-areas",
   towns: "towns",
   zoning: "zoning",
   fire: "fire",
@@ -296,6 +303,7 @@ const AREA_DATASETS: Partial<Record<AreaLayer, DatasetKey>> = {
 };
 
 const OVERLAY_DATASETS: Record<OverlayKey, DatasetKey[]> = {
+  specialUrgentAreas: ["specialUrgentAreas"],
   roads: ["roads"],
   urbanPlanningRoads: ["urbanPlanningRoads"],
   rail: ["rail", "stations"],
@@ -321,6 +329,7 @@ const OVERLAY_DATASETS: Record<OverlayKey, DatasetKey[]> = {
 };
 
 const LAYER_LABELS: Record<AreaLayer | OverlayKey, string> = {
+  specialUrgentAreas: "特定都市再生緊急整備地域",
   population: "住民密度",
   daytime: "昼間人口",
   landUse: "実土地利用",
@@ -353,6 +362,7 @@ const LAYER_LABELS: Record<AreaLayer | OverlayKey, string> = {
 };
 
 const DATASET_LABELS: Record<DatasetKey, string> = {
+  specialUrgentAreas: "特定都市再生緊急整備地域",
   towns: "町丁目",
   zoning: "用途地域",
   fire: "防火指定",
@@ -504,8 +514,11 @@ const SHELTER_LEGEND = [
 
 const DISTRICT_PLAN_LEGEND = [
   ["地区計画区域", "#00c2d7"],
+  ["再開発等促進区（地区計画の一種）", "#f97316"],
   ["旧区域・現行図へ", "#94a3b8"],
 ];
+
+const SPECIAL_URGENT_AREA_LEGEND = [["特定区域の概略線", "#145da0"]];
 
 const HEIGHT_DISTRICT_LEGEND = [
   ["第一種", "#d8ccff"],
@@ -522,7 +535,7 @@ const SPECIAL_ZONE_LEGEND = [
   ["都市再生特別地区", "#e11d48"],
 ];
 
-const REDEVELOPMENT_LEGEND = [["市街地再開発", "#d1ad7c"], ["大規模建替え・新築", "#a7bcc4"], ["構想・都市計画提案（輪郭）", "#c6bdca"]];
+const REDEVELOPMENT_LEGEND = [["市街地再開発事業", "#d1ad7c"], ["大規模建替え・新築", "#a7bcc4"], ["構想・都市計画提案（輪郭）", "#c6bdca"]];
 
 const CHIYODA_REGION_LEGEND = [
   ["麹町・番町", "#f2b134"],
@@ -784,6 +797,23 @@ function detailFor(
   meta: AtlasData["meta"] | null = null,
 ): Detail {
   const p = properties;
+  if (layerId.startsWith("special-urgent-areas")) {
+    return {
+      eyebrow: "国の区域指定｜概略",
+      title: String(p.n ?? "特定都市再生緊急整備地域"),
+      rows: [
+        { label: "制度", value: "特定都市再生緊急整備地域" },
+        { label: "地域全体の指定面積", value: numberValue(p.a, " ha") },
+        { label: "指定内容の確認日", value: textValue(p.asOf) },
+      ].filter((row) => row.value !== "—"),
+      note: `都市再生緊急整備地域のうち、国際競争力の強化に向けて政令指定された区域です。地図の線は公式区域図を参照した概略で、敷地ごとの指定境界や個々の建物への規制緩和、事業の進捗を示しません。正確な境界は公式区域図で確認してください。${p.note ? ` ${String(p.note)}` : ""}`,
+      sources: [
+        { label: "内閣府・特定都市再生緊急整備地域一覧", url: SPECIAL_URGENT_AREA_SOURCE },
+        ...(p.u ? [{ label: "内閣府・この地域の区域図", url: String(p.u) }] : []),
+        { label: "e-Gov・指定区域を定める政令", url: "https://laws.e-gov.go.jp/law/414CO0000000257/20250702_507CO0000000239" },
+      ],
+    };
+  }
   if (layerId.includes("chiyoda-region")) {
     return {
       eyebrow: "Master plan region",
@@ -903,7 +933,7 @@ function detailFor(
   if (layerId.startsWith("district-plan-subareas")) {
     const values = [["地区計画", p.planName ?? p["名称"]], ["内部区分", p.n ?? p["区分"]], ["最終決定日", p["最終決定日"]], ["告示番号", p["最終決定告示番号"]]];
     return {
-      eyebrow: "District plan subarea",
+      eyebrow: "地区計画等｜内部区分",
       title: String(p.n ?? p["区分"] ?? "地区計画内部区分"),
       rows: values.filter(([, value]) => value != null && value !== "").map(([label, value]) => ({ label: String(label), value: String(value) })),
       note: "公式GISの内部区分です。個別敷地の制限は計画書・計画図で確認してください。",
@@ -921,7 +951,7 @@ function detailFor(
     const hasCurrentDecision = typeof p._current_decision === "string";
     const hasCurrentArea = typeof p._current_area_ha === "number";
     return {
-      eyebrow: "District plan",
+      eyebrow: isOldBoundary ? "地区計画等｜旧区域" : "地区計画等｜指定区域",
       title: String(p.n ?? "地区計画"),
       rows: [
         ...(p.c === "redevelopmentPlan" ? [{ label: "制度", value: textValue(p.t) }] : []),
@@ -934,7 +964,7 @@ function detailFor(
         ...(hasCurrentDecision ? [{ label: "現行最終変更", value: textValue(p._current_decision) }] : []),
         { label: "照会先", value: textValue(p.o) },
       ],
-      note: `${isOldBoundary ? "灰色の線は旧区域です。現行区域は地図に反映できていません。" : ""}${p._update_note ? `${textValue(p._update_note)} ` : ""}${isAdjacentWardFragment ? "区境で切り出された計画の小片です。表示部分だけで計画全体の所在や面積を判断しないでください。" : ""}個別敷地の制限・区域は公式計画図で確認してください。`,
+      note: `${isOldBoundary ? "灰色の線は旧区域です。現行区域は地図に反映できていません。" : "地区計画等の指定区域です。"}事業の進捗を示すものではありません。${p._update_note ? `${textValue(p._update_note)} ` : ""}${isAdjacentWardFragment ? "区境で切り出された計画の小片です。表示部分だけで計画全体の所在や面積を判断しないでください。" : ""}個別敷地の制限・区域は公式計画図で確認してください。`,
       sources: [
         { label: "東京都・都市計画GIS", url: "https://catalog.data.metro.tokyo.lg.jp/dataset/t000008d0000000028" },
         ...(p._current_source_url ? [{ label: "現行の計画図書・決定資料", url: String(p._current_source_url) }] : []),
@@ -950,16 +980,16 @@ function detailFor(
       ...(p.mx ? [{ label: "最高限高度", value: numberValue(p.mx, " m") }] : []),
     ];
     return {
-      eyebrow: "Height district",
+      eyebrow: "地域地区｜高さの指定",
       title: String(p.n ?? "高度地区"),
       rows,
-      note: "種別と数値指定を表示しています。敷地ごとの適用は公式都市計画図書で確認してください。",
+      note: "高度地区は建物の高さを定める地域地区で、高度利用地区とは別の制度です。種別と数値指定を表示しています。敷地ごとの適用は公式都市計画図書で確認してください。",
       sources: [{ label: "東京都・都市計画GIS（2025-03-31）", url: "https://catalog.data.metro.tokyo.lg.jp/dataset/t000008d0000000028" }],
     };
   }
   if (layerId.includes("special-zone")) {
     return {
-      eyebrow: "Planning exception",
+      eyebrow: "地域地区｜容積・建物の特例",
       title: String(p.n ?? "都市計画の特例（容積・再開発等）"),
       rows: [
         { label: "制度", value: textValue(p.t) },
@@ -970,13 +1000,14 @@ function detailFor(
         ...(p.f ? [{ label: "指定容積率", value: numberValue(p.f, "%") }] : []),
         ...(p.mx ? [{ label: "最高高さ", value: `${p.mx} m` }] : []),
       ],
-      note: "制度区域を重ねて表示します。重なりから実効容積率・高さは算定していません。",
+      note: "地域地区の指定区域で、事業の進捗を示すものではありません。重なりから実効容積率・高さは算定していません。",
       sources: [{ label: "東京都・都市計画GIS", url: "https://catalog.data.metro.tokyo.lg.jp/dataset/t000008d0000000028" }],
     };
   }
   if (layerId.includes("redevelopment")) {
     const values = [
-      ["区分", p.categoryLabel], [p.category === "large_building" ? "公表区分" : "状況", p.status], ["関係区", p.w], ["所在地", p.address],
+      ["区分", p.categoryLabel], ...(p.category === "legal_redevelopment" ? [["都市計画上の分類", "市街地開発事業"]] : []),
+      [p.category === "large_building" ? "公表区分" : "状況", p.status], ["関係区", p.w], ["所在地", p.address],
       ["延べ面積", p.grossFloorArea == null ? undefined : numberValue(p.grossFloorArea, " ㎡")],
       ["用途", p.uses], ["工事種別", p.constructionType], ["竣工予定", p.completion],
       ["施行者", p.operator], ["区域面積", p.areaHa == null ? undefined : numberValue(p.areaHa, " ha")],
@@ -984,7 +1015,7 @@ function detailFor(
     ];
     const quality = String(p.locationQuality ?? "");
     return {
-      eyebrow: "再開発・大規模建替え",
+      eyebrow: p.category === "legal_redevelopment" ? "市街地開発事業｜参考位置" : p.category === "planning_proposal" ? "構想・提案｜参考位置" : "大規模建替え・新築｜参考位置",
       title: String(p.n ?? "再開発・大規模建替え"),
       rows: values.filter(([, value]) => value != null && value !== "").map(([label, value]) => ({ label: String(label), value: String(value) })),
       note: `${quality === "gsi_geocode" ? "国土地理院の住所検索による参考位置です。" : ["town_centroid", "町丁目代表点"].includes(quality) ? "位置は町丁目の代表点です。" : "位置精度は未確認の参考点です。"}点は敷地境界・事業区域を示しません。情報は各出典の基準日時点で、竣工予定は実際の完成を意味しません。${p.category === "large_building" ? "公表区分は環境計画書等一覧の記載で、着工・完成状況ではありません。" : p.category === "legal_redevelopment" ? "事業状況と面積・決定日等は異なる時点の資料を組み合わせています。" : ""}`,
@@ -1216,6 +1247,7 @@ export function MapAtlas() {
   }>({ status: "idle", message: "" });
   const [areaLayer, setAreaLayer] = useState<AreaLayer>("none");
   const [overlays, setOverlays] = useState<Record<OverlayKey, boolean>>({
+    specialUrgentAreas: false,
     roads: false,
     urbanPlanningRoads: false,
     rail: false,
@@ -1486,6 +1518,12 @@ export function MapAtlas() {
             data: data.city as never,
             ...geoJsonOptions,
           });
+          map.addSource("special-urgent-areas", {
+            type: "geojson",
+            data: EMPTY_COLLECTION as never,
+            ...geoJsonOptions,
+            attribution: `特定都市再生緊急整備地域の概略線：<a href="${SPECIAL_URGENT_AREA_SOURCE}" target="_blank">内閣府区域図を参照してATLASが作成</a>`,
+          });
           map.addSource("district-plans", {
             type: "geojson",
             data: EMPTY_COLLECTION as never,
@@ -1686,6 +1724,27 @@ export function MapAtlas() {
               "fill-opacity": 0.38,
               "fill-outline-color": "rgba(255,255,255,0.35)",
             },
+          });
+          map.addLayer({
+            id: "special-urgent-areas-fill",
+            type: "fill",
+            source: "special-urgent-areas",
+            layout: { visibility: "none" },
+            paint: { "fill-color": "#145da0", "fill-opacity": 0.07 },
+          });
+          map.addLayer({
+            id: "special-urgent-areas-line",
+            type: "line",
+            source: "special-urgent-areas",
+            layout: { visibility: "none" },
+            paint: { "line-color": "#145da0", "line-width": ["interpolate", ["linear"], ["zoom"], 10, 2, 16, 3], "line-dasharray": [3, 2] },
+          });
+          map.addLayer({
+            id: "special-urgent-areas-hit",
+            type: "line",
+            source: "special-urgent-areas",
+            layout: { visibility: "none" },
+            paint: { "line-color": "#145da0", "line-width": 12, "line-opacity": 0 },
           });
           map.addLayer({
             id: "functional-kaiwai-fill", type: "fill", source: "functional-kaiwai",
@@ -2586,7 +2645,7 @@ export function MapAtlas() {
               setDetail(detailFor(feature.layer.id, feature.properties ?? {}, data.meta));
             }
             source.setData(
-              feature.layer.id === "flood-fill" || feature.layer.id.startsWith("urban-planning-roads")
+              feature.layer.id === "flood-fill" || feature.layer.id.startsWith("urban-planning-roads") || feature.layer.id.startsWith("special-urgent-areas")
                 ? { type: "FeatureCollection", features: [] }
                 : {
                     type: "FeatureCollection",
@@ -2636,6 +2695,7 @@ export function MapAtlas() {
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready) return;
+    setLayerVisibility(map, SPECIAL_URGENT_AREA_LAYER_IDS, overlays.specialUrgentAreas);
     setLayerVisibility(map, ROAD_LAYER_IDS, overlays.roads);
     setLayerVisibility(map, URBAN_PLANNING_ROAD_LAYER_IDS, overlays.urbanPlanningRoads);
     setLayerVisibility(map, RAIL_LAYER_IDS, overlays.rail);
@@ -2872,6 +2932,7 @@ export function MapAtlas() {
 
   const legendGroups = useMemo(() => {
     const groups: { title: string; items: string[][] }[] = [];
+    if (overlays.specialUrgentAreas) groups.push({ title: "特定都市再生緊急整備地域", items: SPECIAL_URGENT_AREA_LEGEND });
     if (areaLayer === "population") groups.push({ title: "住民人口密度（人/km²）", items: POPULATION_LEGEND });
     if (areaLayer === "daytime") groups.push({ title: "昼間人口密度（人/km²）", items: DAYTIME_LEGEND });
     if (areaLayer === "landUse") groups.push({ title: "町丁目の主な実土地利用", items: LAND_USE_LEGEND });
@@ -2903,6 +2964,7 @@ export function MapAtlas() {
     const add = (label: string, text: string, asOf: string, source: string, url: string, nature = "公式GIS") => {
       items.push({ label, text, asOf, source, url, nature });
     };
+    if (overlays.specialUrgentAreas) add("特定都市再生緊急整備地域", "政令指定された広域の特定区域を概略で表示。内閣府区域図を参照してATLASが作成しました。秋葉原・神田は通常の緊急整備地域であり、特定区域には含みません。敷地単位の境界は公式区域図で確認してください。", "2026-12-01確認", "内閣府・特定都市再生緊急整備地域一覧", SPECIAL_URGENT_AREA_SOURCE, "公式区域図を参照した概略線");
     if (areaLayer === "population") add("住民密度", "公式人口を2020年町丁目境界の面積で割った密度。昼間の都市活動とは別に読む。", meta?.populationDate ?? "2026-01-01", "東京都／CODH町丁目境界", "https://www.toukei.metro.tokyo.lg.jp/juukiy/ju-index.htm", "派生データ");
     if (areaLayer === "daytime") add("昼間人口", "働く・学ぶ人が集まる場所。比率は2020年内で比較。", meta?.daytimeYear ?? "2020年", "東京都", "https://www.toukei.metro.tokyo.lg.jp/tyukanj/2020/tj-20index.htm", "公式統計・公式表");
     if (areaLayer === "landUse") add("実土地利用", "町丁目の主な都市機能。道路・鉄道・水面は主用途判定から除外。", meta?.landUseYear ?? "2021年度", "東京都", "https://www.toshiseibi.metro.tokyo.lg.jp/about/chousa/tochi_c/tochi_kekka_r3", "派生データ");
@@ -2918,12 +2980,12 @@ export function MapAtlas() {
     if (overlays.stationEntrances) add("駅出入口", "千代田区付近の参考点をズーム14以上で表示。出口・バリアフリー属性は駅の最新案内で再確認。", "現行収録版・取得日未記録", "OpenStreetMap（参考）", OSM_REFERENCE_SOURCE, "OpenStreetMap参考");
     if (overlays.undergroundWalkways) add("地下歩行リンク", `千代田区内の参考リンク。${UNDERGROUND_WALKWAY_NOTE}`, "現行収録版・取得日未記録", "OpenStreetMap（参考）", OSM_REFERENCE_SOURCE, "OpenStreetMap参考");
     if (overlays.districtPlans) {
-      add("地区計画", "東京都の外枠に各区の現行変更情報を補記。後楽二丁目・田町駅東口の灰色の線は旧区域で、現行区域は未反映です。計画図書は地物をクリックして確認できます。", `通常外枠元データ：${meta?.districtPlanDate ?? "2025-05-02"}／促進区元データ：2025-03-31／変更情報：2026-11-01確認`, "外枠：東京都・都市計画GIS／変更情報：各区公式資料", "https://catalog.data.metro.tokyo.lg.jp/dataset/t000008d0000000028");
+      add("地区計画", "地区計画等の区域データで、事業の進捗ではありません。東京都の外枠に各区の現行変更情報を補記。後楽二丁目・田町駅東口の灰色の線は旧区域で、現行区域は未反映です。計画図書は地物をクリックして確認できます。", `通常外枠元データ：${meta?.districtPlanDate ?? "2025-05-02"}／促進区元データ：2025-03-31／変更情報：2026-11-01確認`, "外枠：東京都・都市計画GIS／変更情報：各区公式資料", "https://catalog.data.metro.tokyo.lg.jp/dataset/t000008d0000000028");
       add("地区計画・内部区分", "千代田区の内部区分はズーム14以上、区分名は16以上。公式区分が重なる場合もあり、敷地の制限は計画書で確認。", "2026-09-13取得／各区分に最終決定日", "内部：千代田区公式ArcGIS", DISTRICT_PLAN_SUBAREA_SOURCE);
     }
-    if (overlays.heightDistricts) add("高度地区", "千代田区・中央区は指定なし。隣接4区の種別と数値指定を用途地域と合わせて確認。", meta?.heightDistrictDate ?? "2025-03-31", "東京都", "https://catalog.data.metro.tokyo.lg.jp/dataset/t000008d0000000028");
-    if (overlays.specialZones) add("都市計画の特例（容積・再開発等）", "制度の重なりを発見する層。後楽二丁目・田町駅東口の灰色の線は旧区域で、現行区域は未反映です。現行の計画図書は地物の詳細から確認できます。", `${meta?.specialZoneDate ?? "2024–2025"}元データ／変更情報：2026-11-01確認`, "東京都・各区公式資料", "https://catalog.data.metro.tokyo.lg.jp/dataset/t000008d0000000028");
-    if (overlays.redevelopment) add("再開発・大規模建替え", "市街地再開発・大規模建替え・選択した都市計画提案を区別。面積未取得は一定サイズ。環境計画書の公表区分は着工状況ではありません。位置・基準日は各点の詳細へ。", `区内：${meta?.urbanChangeDate ?? "2026-09-13"}整理／隣接区：2025-10-31時点（資料基準日は各点）`, "千代田区・東京都公式一覧／建築物環境計画書等をATLASで整理", "https://www.city.chiyoda.lg.jp/koho/machizukuri/kankyo/gaiyoichiran/index.html", "公式資料をATLASで整理");
+    if (overlays.heightDistricts) add("高度地区", "建物の高さを定める地域地区で、高度利用地区とは別制度。千代田区・中央区は指定なし。隣接4区の種別と数値指定を用途地域と合わせて確認。", meta?.heightDistrictDate ?? "2025-03-31", "東京都", "https://catalog.data.metro.tokyo.lg.jp/dataset/t000008d0000000028");
+    if (overlays.specialZones) add("都市計画の特例（容積・再開発等）", "再開発等促進区は地区計画等、ほか3種は地域地区の指定区域。事業の進捗ではありません。後楽二丁目・田町駅東口の灰色の線は旧区域で、現行区域は未反映です。現行の計画図書は地物の詳細から確認できます。", `${meta?.specialZoneDate ?? "2024–2025"}元データ／変更情報：2026-11-01確認`, "東京都・各区公式資料", "https://catalog.data.metro.tokyo.lg.jp/dataset/t000008d0000000028");
+    if (overlays.redevelopment) add("再開発・大規模建替え", "市街地再開発事業は市街地開発事業の一種。大規模建替え・都市計画提案と区別して参考位置の点で表示し、点は施行区域を示しません。環境計画書の公表区分は着工状況ではありません。位置・基準日は各点の詳細へ。", `区内：${meta?.urbanChangeDate ?? "2026-09-13"}整理／隣接区：2025-10-31時点（資料基準日は各点）`, "千代田区・東京都公式一覧／建築物環境計画書等をATLASで整理", "https://www.city.chiyoda.lg.jp/koho/machizukuri/kankyo/gaiyoichiran/index.html", "公式資料をATLASで整理");
     if (overlays.chiyodaRegions) add("千代田区の7地域", "都市計画マスタープランの公式町丁目対応を町丁目境界へ結合。政策・まちづくり上の7地域。", meta?.chiyodaRegionDate ?? "2021-05", "千代田区", "https://www.city.chiyoda.lg.jp/documents/17862/toshimasu-4_2.pdf", "派生データ");
     if (overlays.functionalKaiwai) add("都市機能・文化の界隈", "古書店街、学生街、秋葉原電気街など、都市機能・文化の集積から見た16の界隈。", "公式ページ2025-06-06", "千代田区公式GIS「界隈」", OFFICIAL_ELEMENT_SOURCE);
     if (overlays.openSpaces) add("公開空地", "公式GISに掲載された公開空地。自由な利用の可否・条件は現地等で確認。", "公式ページ2025-06-06", "千代田区", OFFICIAL_ELEMENT_SOURCE);
@@ -3026,7 +3088,16 @@ export function MapAtlas() {
             </section>
 
             <section>
+              <h2 className="section-title">国の区域指定</h2>
+              <p className="section-caption">特定区域の概略。正確な境界は公式区域図へ。</p>
+              <div className="toggle-list">
+                <Toggle label="特定都市再生緊急整備地域" active={overlays.specialUrgentAreas} onClick={() => toggleOverlay("specialUrgentAreas")} />
+              </div>
+            </section>
+
+            <section>
               <h2 className="section-title">都市計画</h2>
+              <p className="section-caption">都市計画の区域・計画。事業の進捗ではありません。</p>
               <div className="toggle-list">
                 <Toggle label="地区計画" active={overlays.districtPlans} onClick={() => toggleOverlay("districtPlans")} />
                 <Toggle label="都市計画道路" active={overlays.urbanPlanningRoads} onClick={() => toggleOverlay("urbanPlanningRoads")} />
@@ -3037,6 +3108,7 @@ export function MapAtlas() {
 
             <section>
               <h2 className="section-title">再開発・まちづくり</h2>
+              <p className="section-caption">事業・検討・地域の活動。再開発の点は参考位置です。</p>
               <div className="toggle-list">
                 <Toggle label="再開発・大規模建替え" active={overlays.redevelopment} onClick={() => toggleOverlay("redevelopment")} />
                 <Toggle label="地域まちづくり（検討・方針）" active={overlays.planningMovements} onClick={() => toggleOverlay("planningMovements")} />
@@ -3173,8 +3245,21 @@ export function MapAtlas() {
                           </div>
                         ))}
                       </div>
+                      {group.title === "特定都市再生緊急整備地域" && (
+                        <p className="legend-note">内閣府区域図を参照した概略。敷地単位の境界は公式区域図で確認してください。</p>
+                      )}
+                      {group.title === "地区計画" && (
+                        <p className="legend-note">地区計画等の区域データ。灰色は旧区域です。事業の進捗は示しません。</p>
+                      )}
+                      {group.title.startsWith("高度地区") && (
+                        <p className="legend-note">高さを定める地域地区。高度利用地区とは別制度です。</p>
+                      )}
+                      {group.title === "都市計画の特例（容積・再開発等）" && (
+                        <p className="legend-note">再開発等促進区は地区計画等、ほか3種は地域地区。灰色は旧区域です。工事の状況は示しません。</p>
+                      )}
                       {group.title === "再開発・大規模建替え" && (
                         <p className="legend-note">
+                          点＝事業・建替えなどの参考位置（施行区域ではありません）<br />
                           点の大きさ＝延べ面積の目安<br />
                           M 3千㎡〜 / L 1万㎡〜 / XL 5万㎡〜 / XXL 10万㎡〜<br />
                           面積未取得は一定サイズ／隣接区は薄く表示<br />

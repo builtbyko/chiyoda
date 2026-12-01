@@ -53,6 +53,7 @@ test("server-renders the Chiyoda and adjacent wards atlas shell", async () => {
   assert.match(html, /地区計画/);
   assert.match(html, /高度地区/);
   assert.match(html, /都市計画の特例（容積・再開発等）/);
+  assert.match(html, /<button(?=[^>]*aria-pressed="false")[^>]*><span>特定都市再生緊急整備地域<\/span>/);
   assert.match(html, /<button(?=[^>]*aria-pressed="false")[^>]*><span>再開発・大規模建替え<\/span>/);
   assert.doesNotMatch(html, /<span>事業中の再開発<\/span>/);
   assert.match(html, /千代田区の7地域/);
@@ -76,10 +77,13 @@ test("server-renders the Chiyoda and adjacent wards atlas shell", async () => {
   assert.match(html, /<option value="osm">OSM<\/option>/);
   assert.match(html, /都市計画<\/h2>/);
   assert.match(html, /再開発・まちづくり<\/h2>/);
+  assert.match(html, /都市計画の区域・計画。事業の進捗ではありません。/);
+  assert.match(html, /再開発の点は参考位置です。/);
   const sections = [...html.matchAll(/class="section-title">([^<]+)<\/h2>/g)].map((match) => match[1]);
-  assert.deepEqual(sections, ["都市計画", "再開発・まちづくり", "地域・歴史", "土地利用・規制", "交通・公共空間", "都市構造", "統計・参考", "防災"]);
+  assert.deepEqual(sections, ["国の区域指定", "都市計画", "再開発・まちづくり", "地域・歴史", "土地利用・規制", "交通・公共空間", "都市構造", "統計・参考", "防災"]);
   const menu = [...html.matchAll(/<section><h2 class="section-title">([^<]+)<\/h2>([\s\S]*?)<\/section>/g)].map(([, title, content]) => [title, [...content.matchAll(/<button[^>]*>(?:<span>)?([^<]+)/g)].map(([, label]) => label)]);
   assert.deepEqual(menu, [
+    ["国の区域指定", ["特定都市再生緊急整備地域"]],
     ["都市計画", ["地区計画", "都市計画道路", "高度地区", "都市計画の特例（容積・再開発等）"]],
     ["再開発・まちづくり", ["再開発・大規模建替え", "地域まちづくり（検討・方針）", "エリアマネジメント・まちづくり団体"]],
     ["地域・歴史", ["千代田区の7地域", "都市機能・文化の界隈", "歴史・文化資源"]],
@@ -90,8 +94,8 @@ test("server-renders the Chiyoda and adjacent wards atlas shell", async () => {
     ["防災", ["洪水浸水", "指定避難所"]],
   ]);
   const sidebar = html.slice(html.indexOf('id="layer-panel"'), html.indexOf('class="map-stage"'));
-  assert.equal([...sidebar.matchAll(/class="toggle-row /g)].length, 28);
-  assert.equal([...sidebar.matchAll(/class="switch"/g)].length, 28);
+  assert.equal([...sidebar.matchAll(/class="toggle-row /g)].length, 29);
+  assert.equal([...sidebar.matchAll(/class="switch"/g)].length, 29);
   assert.doesNotMatch(sidebar, /segment-button|area-choice-grid|<select/);
   assert.doesNotMatch(html, /界隈（都市機能・文化）/);
   assert.doesNotMatch(html, /<span>まちの記憶(?:保存プレート)?<\/span>/);
@@ -106,6 +110,7 @@ test("map data includes the recommended reference layers", async () => {
   );
   const mapData = JSON.parse(coreText);
   const layerFiles = {
+    specialUrgentAreas: "special-urgent-areas.json",
     towns: "towns.json",
     zoning: "zoning.json",
     fire: "fire.json",
@@ -376,10 +381,10 @@ test("desktop map keeps its low-cost rendering settings", async () => {
   assert.doesNotMatch(source, /id: `base-photo-\$\{option\.value\}`/);
   assert.match(source, /if \(!map\.getSource\(sourceId\) \|\| !map\.getLayer\("base-photo"\)\)/);
   assert.match(source, /\{ buffer: 64, tolerance: 1\.25 \}/);
-  assert.equal(source.match(/\.\.\.geoJsonOptions/g)?.length, 24);
+  assert.equal(source.match(/\.\.\.geoJsonOptions/g)?.length, 25);
   assert.equal(
     source.match(/"(?:fill|line|circle)-opacity": 0(?:,|\s*})/g)?.length,
-    17,
+    18,
   );
   assert.doesNotMatch(source, /"(?:fill|line|circle)-opacity": 0\.01/);
   assert.match(source, /urbanPlanningRoads: false/);
@@ -550,7 +555,7 @@ test("urban change popups distinguish project categories and omit unknown comple
   const detailFor = sourceFunction(source, "detailFor", "culturalGroupDetail", { numberValue });
   const p = { n: "建替え計画", category: "large_building", categoryLabel: "大規模建替え・新築", status: "計画", grossFloorArea: 15000, uses: "事務所", sourceDate: "2026-09-08", locationQuality: "gsi_geocode", sourceName: "千代田区公式一覧", sourceUrl: "https://www.city.chiyoda.lg.jp/example.html" };
   const detail = detailFor("redevelopment-hit-m", p);
-  assert.equal(detail.eyebrow, "再開発・大規模建替え");
+  assert.equal(detail.eyebrow, "大規模建替え・新築｜参考位置");
   assert.ok(detail.rows.some(({ label, value }) => label === "区分" && value === p.categoryLabel));
   assert.ok(detail.rows.some(({ label, value }) => label === "延べ面積" && value.includes("15,000")));
   assert.ok(!detail.rows.some(({ label }) => label === "竣工予定"));
@@ -559,9 +564,13 @@ test("urban change popups distinguish project categories and omit unknown comple
   assert.ok(detail.rows.some(({ label, value }) => label === "公表区分" && value === "計画"));
   assert.match(detail.note, /着工・完成状況ではありません/);
   assert.equal(detail.sources[0].url, p.sourceUrl);
-  const proposal = detailFor("redevelopment-hit", { ...p, categoryLabel: "構想・都市計画提案", locationQuality: "town_centroid", proposalUrl: "https://www.toshiseibi.metro.tokyo.lg.jp/documents/example" });
+  const proposal = detailFor("redevelopment-hit", { ...p, category: "planning_proposal", categoryLabel: "構想・都市計画提案", locationQuality: "town_centroid", proposalUrl: "https://www.toshiseibi.metro.tokyo.lg.jp/documents/example" });
+  assert.equal(proposal.eyebrow, "構想・提案｜参考位置");
   assert.match(proposal.note, /町丁目の代表点/);
   assert.equal(proposal.sources[1].url, "https://www.toshiseibi.metro.tokyo.lg.jp/documents/example");
+  const legal = detailFor("redevelopment-hit", { ...p, category: "legal_redevelopment", categoryLabel: "市街地再開発事業" });
+  assert.equal(legal.eyebrow, "市街地開発事業｜参考位置");
+  assert.ok(legal.rows.some(({ label, value }) => label === "都市計画上の分類" && value === "市街地開発事業"));
 });
 
 test("urban change styles use three disjoint zoom tiers and quiet height-independent symbols", async () => {
@@ -908,7 +917,7 @@ test("official district divisions exclude outer-only features and retain source 
   });
   const p = data.features[0].properties;
   const detail = detailFor("district-plan-subareas-fill", p);
-  assert.equal(detail.eyebrow, "District plan subarea");
+  assert.equal(detail.eyebrow, "地区計画等｜内部区分");
   assert.equal(detail.title, p.n);
   assert.equal(detail.rows[0].value, p.planName);
   assert.equal(detail.rows[1].value, p.n);
@@ -968,6 +977,54 @@ test("new planning styles are lazy, quiet and integrated into the existing distr
   assert.equal(pick([promotion]), promotion);
 });
 
+test("special urban regeneration areas are a separate, low-priority outline with official links", async () => {
+  const source = await readFile(new URL("../app/MapAtlas.tsx", import.meta.url), "utf8");
+  const data = JSON.parse(await readFile(new URL("../public/data/layers/special-urgent-areas.json", import.meta.url), "utf8"));
+  const expected = ["東京都心・臨海地域", "品川駅・田町駅周辺地域", "新宿駅周辺地域"];
+  assert.deepEqual(data.features.map(({ properties }) => properties.n).sort(), expected.sort());
+  for (const { properties, geometry } of data.features) {
+    assert.ok(["Polygon", "MultiPolygon"].includes(geometry.type));
+    assert.ok(properties.a > 0);
+    assert.match(properties.u, /^https:\/\/www\.chisou\.go\.jp\/tiiki\/toshisaisei\//);
+    assert.match(properties.note, /概略|参考/);
+  }
+  assert.match(source, /specialUrgentAreas: false/);
+  assert.match(source, /specialUrgentAreas: \["specialUrgentAreas"\]/);
+  assert.match(source, /specialUrgentAreas: \["special-urgent-areas-hit"\]/);
+  assert.match(source, /SPECIAL_URGENT_AREA_LAYER_IDS, overlays\.specialUrgentAreas/);
+  assert.match(source, /feature\.layer\.id\.startsWith\("special-urgent-areas"\)/);
+  assert.ok(source.indexOf('id: "special-urgent-areas-fill"') < source.indexOf('id: "district-plans-casing"'));
+
+  const tree = ts.createSourceFile("MapAtlas.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+  const layers = [];
+  const visit = (node) => {
+    if (ts.isCallExpression(node) && node.expression.getText(tree) === "map.addLayer") {
+      const object = node.arguments[0];
+      if (object && /^\{\s*id: "special-urgent-areas-/.test(object.getText(tree))) {
+        const js = ts.transpileModule(`const layer = ${object.getText(tree)};`, { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText;
+        layers.push(new Function(`${js}; return layer;`)());
+      }
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(tree);
+  assert.deepEqual(layers.map(({ id }) => id), ["special-urgent-areas-fill", "special-urgent-areas-line", "special-urgent-areas-hit"]);
+  assert.ok(layers.every(({ layout }) => layout.visibility === "none"));
+  assert.equal(layers[2].type, "line");
+  assert.deepEqual(validateStyleMin({ version: 8, sources: { "special-urgent-areas": { type: "geojson", data: { type: "FeatureCollection", features: [] } } }, layers }), []);
+
+  const detailFor = sourceFunction(source, "detailFor", "culturalGroupDetail", {
+    numberValue: (value, unit) => `${value}${unit}`,
+    textValue: (value) => String(value ?? "—"),
+    SPECIAL_URGENT_AREA_SOURCE: "https://www.chisou.go.jp/tiiki/toshisaisei/kinkyuseibi_list/index.html",
+  });
+  const detail = detailFor("special-urgent-areas-hit", data.features[0].properties);
+  assert.equal(detail.eyebrow, "国の区域指定｜概略");
+  assert.equal(detail.title, data.features[0].properties.n);
+  assert.ok(detail.sources.some(({ url }) => url === data.features[0].properties.u));
+  assert.match(detail.note, /敷地ごとの指定境界/);
+});
+
 test("official promotion district outlines reuse the shared lazy source without new toggles", async () => {
   const source = await readFile(new URL("../app/MapAtlas.tsx", import.meta.url), "utf8");
   const tree = ts.createSourceFile("MapAtlas.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
@@ -1007,11 +1064,20 @@ test("official promotion district outlines reuse the shared lazy source without 
     textValue, numberValue: (value) => String(value ?? "—"), planningDateValue, isAomiPromotionFragment,
   });
   const detail = detailFor("district-plans-promotion-hit", parents[0].properties);
+  assert.equal(detail.eyebrow, "地区計画等｜指定区域");
   assert.equal(detail.rows[0].value, "再開発等促進区");
   assert.match(detail.note, /個別敷地の制限・区域/);
+  const heightDetail = detailFor("height-districts-hit", { n: "第一種高度地区", w: "新宿区" });
+  assert.equal(heightDetail.eyebrow, "地域地区｜高さの指定");
+  assert.match(heightDetail.note, /高度利用地区とは別の制度/);
+  const specialDetail = detailFor("special-zones-hit", { n: "高度利用地区", t: "高度利用地区", w: "新宿区" });
+  assert.equal(specialDetail.eyebrow, "地域地区｜容積・建物の特例");
+  assert.match(specialDetail.note, /事業の進捗を示すものではありません/);
   const old = parents.find(({ properties }) => properties.n === "後楽二丁目地区");
   const oldDetail = detailFor("district-plans-promotion-hit", old.properties);
+  assert.equal(oldDetail.eyebrow, "地区計画等｜旧区域");
   assert.match(oldDetail.note, /灰色の線は旧区域/);
+  assert.doesNotMatch(oldDetail.note, /地区計画等の指定区域/);
   assert.equal(oldDetail.rows.find(({ label }) => label === "現行公表面積").value, "6.6");
   assert.equal(oldDetail.rows.find(({ label }) => label === "現行最終変更").value, "2026-03-05");
   assert.ok(oldDetail.sources.some(({ url }) => url === old.properties._current_source_url));
