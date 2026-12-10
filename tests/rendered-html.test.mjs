@@ -80,13 +80,14 @@ test("server-renders the Chiyoda and adjacent wards atlas shell", async () => {
   assert.match(html, /都市計画の区域・計画。事業の進捗ではありません。/);
   assert.match(html, /再開発の点は参考位置です。/);
   const sections = [...html.matchAll(/class="section-title">([^<]+)<\/h2>/g)].map((match) => match[1]);
-  assert.deepEqual(sections, ["国の区域指定", "都市計画", "再開発・まちづくり", "地域・歴史", "土地利用・規制", "交通・公共空間", "都市構造", "統計・参考", "防災"]);
+  assert.deepEqual(sections, ["町会", "国の区域指定", "都市計画", "再開発・まちづくり", "地域・歴史", "土地利用・規制", "交通・公共空間", "都市構造", "統計・参考", "防災"]);
   const menu = [...html.matchAll(/<section><h2 class="section-title">([^<]+)<\/h2>([\s\S]*?)<\/section>/g)].map(([, title, content]) => [title, [...content.matchAll(/<button[^>]*>(?:<span>)?([^<]+)/g)].map(([, label]) => label)]);
   assert.deepEqual(menu, [
+    ["町会", ["町会区域"]],
     ["国の区域指定", ["特定都市再生緊急整備地域"]],
     ["都市計画", ["地区計画", "都市計画道路", "高度地区", "都市計画の特例（容積・再開発等）"]],
     ["再開発・まちづくり", ["再開発・大規模建替え", "地域まちづくり（検討・方針）", "エリアマネジメント・まちづくり団体"]],
-    ["地域・歴史", ["町会区域（3地区）", "千代田区の7地域", "都市機能・文化の界隈", "歴史・文化資源"]],
+    ["地域・歴史", ["千代田区の7地域", "都市機能・文化の界隈", "歴史・文化資源"]],
     ["土地利用・規制", ["用途地域", "実土地利用", "防火指定"]],
     ["交通・公共空間", ["鉄道・駅", "主要道路", "駅出入口", "地下歩行リンク", "公園・緑地", "公開空地"]],
     ["都市構造", ["地形・陰影", "坂", "建物高さ", "町丁目境界"]],
@@ -103,7 +104,7 @@ test("server-renders the Chiyoda and adjacent wards atlas shell", async () => {
   assert.doesNotMatch(html, /計画・変化<\/h2>/);
 });
 
-test("three area association layer follows the ward's official names", async () => {
+test("four area association layer follows the ward's official names", async () => {
   const [registry, layer] = await Promise.all([
     readFile(new URL("../scripts/data/chiyoda-chokai-list.json", import.meta.url), "utf8").then(JSON.parse),
     readFile(new URL("../public/data/layers/chokai-areas.json", import.meta.url), "utf8").then(JSON.parse),
@@ -111,9 +112,9 @@ test("three area association layer follows the ward's official names", async () 
   const nishikiNames = new Set(["錦町一丁目町会", "神田錦町二丁目町会", "錦町三丁目町会", "錦町三丁目第一町会"]);
   const official = registry.associations
     .filter(({ federation, name }) =>
-      ["神保町地区町会連合会", "富士見地区町会連合会"].includes(federation) || nishikiNames.has(name))
+      ["神保町地区町会連合会", "富士見地区町会連合会"].includes(federation) || nishikiNames.has(name) || name.startsWith("小川町"))
     .map(({ name }) => name).sort();
-  assert.equal(official.length, 26);
+  assert.equal(official.length, 33);
   assert.deepEqual(layer.features.map(({ properties }) => properties.n).sort(), official);
   assert.ok(layer.features.every(({ properties, geometry }) =>
     properties.address && properties.sourceUrl === registry.source.url &&

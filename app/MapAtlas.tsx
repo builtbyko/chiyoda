@@ -360,7 +360,7 @@ const LAYER_LABELS: Record<AreaLayer | OverlayKey, string> = {
   heightDistricts: "高度地区",
   specialZones: "都市計画の特例（容積・再開発等）",
   redevelopment: "再開発・大規模建替え",
-  chokaiAreas: "町会区域（3地区）",
+  chokaiAreas: "町会区域",
   chiyodaRegions: "千代田区の7地域",
   functionalKaiwai: "都市機能・文化の界隈",
   openSpaces: "公開空地",
@@ -390,7 +390,7 @@ const DATASET_LABELS: Record<DatasetKey, string> = {
   heightDistricts: "高度地区",
   specialZones: "都市計画の特例（容積・再開発等）",
   redevelopment: "再開発・大規模建替え",
-  chokaiAreas: "町会区域（3地区）",
+  chokaiAreas: "町会区域",
   chiyodaRegions: "千代田区の7地域",
   functionalKaiwai: "都市機能・文化の界隈",
   openSpaces: "公開空地",
@@ -3002,7 +3002,7 @@ export function MapAtlas() {
 
   const legendGroups = useMemo(() => {
     const groups: { title: string; items: string[][] }[] = [];
-    if (overlays.chokaiAreas) groups.push({ title: "町会区域（3地区）", items: CHOKAI_AREA_LEGEND });
+    if (overlays.chokaiAreas) groups.push({ title: "町会区域", items: CHOKAI_AREA_LEGEND });
     if (overlays.specialUrgentAreas) groups.push({ title: "特定都市再生緊急整備地域", items: SPECIAL_URGENT_AREA_LEGEND });
     if (areaLayer === "population") groups.push({ title: "住民人口密度（人/km²）", items: POPULATION_LEGEND });
     if (areaLayer === "daytime") groups.push({ title: "昼間人口密度（人/km²）", items: DAYTIME_LEGEND });
@@ -3035,7 +3035,7 @@ export function MapAtlas() {
     const add = (label: string, text: string, asOf: string, source: string, url: string, nature = "公式GIS") => {
       items.push({ label, text, asOf, source, url, nature });
     };
-    if (overlays.chokaiAreas) add("町会区域（3地区）", "神保町・富士見・神田錦町周辺の町会区域。区の町会一覧と地区図、公開地番データを参照して概略図化しました。住所ごとの所属は区の町会検索で確認してください。", "2026-12-10確認", "千代田区公式資料をATLASで概略図化", CHOKAI_AREA_SOURCE, "公式資料を参照した概略線");
+    if (overlays.chokaiAreas) add("町会区域", "神保町・富士見・神田錦町・小川町周辺の町会区域。区の町会一覧と地区図、公開地番データを参照して概略図化しました。住所ごとの所属は区の町会検索で確認してください。", "2026-12-10確認", "千代田区公式資料をATLASで概略図化", CHOKAI_AREA_SOURCE, "公式資料を参照した概略線");
     if (overlays.specialUrgentAreas) add("特定都市再生緊急整備地域", "政令指定された広域の特定区域を概略で表示。内閣府区域図を参照してATLASが作成しました。秋葉原・神田は通常の緊急整備地域であり、特定区域には含みません。敷地単位の境界は公式区域図で確認してください。", "2026-12-01確認", "内閣府・特定都市再生緊急整備地域一覧", SPECIAL_URGENT_AREA_SOURCE, "公式区域図を参照した概略線");
     if (areaLayer === "population") add("住民密度", "公式人口を2020年町丁目境界の面積で割った密度。昼間の都市活動とは別に読む。", meta?.populationDate ?? "2026-01-01", "東京都／CODH町丁目境界", "https://www.toukei.metro.tokyo.lg.jp/juukiy/ju-index.htm", "派生データ");
     if (areaLayer === "daytime") add("昼間人口", "働く・学ぶ人が集まる場所。比率は2020年内で比較。", meta?.daytimeYear ?? "2020年", "東京都", "https://www.toukei.metro.tokyo.lg.jp/tyukanj/2020/tj-20index.htm", "公式統計・公式表");
@@ -3160,6 +3160,14 @@ export function MapAtlas() {
             </section>
 
             <section>
+              <h2 className="section-title">町会</h2>
+              <p className="section-caption">神保町・富士見・神田錦町・小川町の概略。</p>
+              <div className="toggle-list">
+                <Toggle label="町会区域" active={overlays.chokaiAreas} onClick={() => toggleOverlay("chokaiAreas")} />
+              </div>
+            </section>
+
+            <section>
               <h2 className="section-title">国の区域指定</h2>
               <p className="section-caption">特定区域の概略。正確な境界は公式区域図へ。</p>
               <div className="toggle-list">
@@ -3191,7 +3199,6 @@ export function MapAtlas() {
             <section>
               <h2 className="section-title">地域・歴史</h2>
               <div className="toggle-list">
-                <Toggle label="町会区域（3地区）" active={overlays.chokaiAreas} onClick={() => toggleOverlay("chokaiAreas")} />
                 <Toggle label="千代田区の7地域" active={overlays.chiyodaRegions} onClick={() => toggleOverlay("chiyodaRegions")} />
                 <Toggle label="都市機能・文化の界隈" active={overlays.functionalKaiwai} onClick={() => toggleOverlay("functionalKaiwai")} />
                 <Toggle label="歴史・文化資源" active={overlays.culturalAssets} onClick={() => toggleOverlay("culturalAssets")} />
@@ -3318,7 +3325,7 @@ export function MapAtlas() {
                           </div>
                         ))}
                       </div>
-                      {group.title === "町会区域（3地区）" && (
+                      {group.title === "町会区域" && (
                         <p className="legend-note">色で町会を区別。拡大すると名称を表示します。境界は公式資料から作成した概略です。</p>
                       )}
                       {group.title === "特定都市再生緊急整備地域" && (

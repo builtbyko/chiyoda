@@ -1,4 +1,4 @@
-"""Regenerate the three district 町会 overlay from official address data.
+"""Regenerate the four area 町会 overlay from official address data.
 
 Usage: python scripts/build_chokai_areas.py [--parcel-zip PATH]
 Without --parcel-zip, the two parcel based builders download Tokyo's public
@@ -14,6 +14,7 @@ from pathlib import Path
 from build_chokai_fujimi import build_features as build_fujimi_features
 from build_chokai_jimbocho import OUTPUT, build as build_jimbocho
 from build_chokai_nishiki import OUTPUT as NISHIKI_OUTPUT, build as build_nishiki
+from build_chokai_ogawamachi import build_features as build_ogawamachi_features
 
 
 def build(parcel_zip: Path | None) -> None:
@@ -22,11 +23,12 @@ def build(parcel_zip: Path | None) -> None:
     build_nishiki(parcel_zip)
     nishiki = json.loads(NISHIKI_OUTPUT.read_text(encoding="utf-8"))["features"]
     fujimi = build_fujimi_features()
+    ogawamachi = build_ogawamachi_features(parcel_zip)
 
-    features = fujimi + jimbocho + nishiki
+    features = fujimi + jimbocho + nishiki + ogawamachi
     names = [feature["properties"]["n"] for feature in features]
-    if len(features) != 26 or len(set(names)) != 26:
-        raise ValueError("Expected 26 distinct 富士見・神保町・神田錦町町会")
+    if len(features) != 33 or len(set(names)) != 33:
+        raise ValueError("Expected 33 distinct 富士見・神保町・神田錦町・小川町町会")
     if any(feature["properties"].get("sourceUrl") is None for feature in features):
         raise ValueError("Every 町会 feature needs an official source")
     result = {"type": "FeatureCollection", "features": features}
