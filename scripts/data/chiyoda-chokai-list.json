@@ -1,0 +1,884 @@
+{
+  "source": {
+    "publisher": "千代田区",
+    "title": "千代田区の町会一覧（連合町会・出張所区域別）",
+    "url": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+    "updated": "2026-07-31",
+    "retrieved": "2026-12-09",
+    "provenance": "千代田区公式ページの「町会名・読み方・該当区域」表から、掲載順に109行を転記。住所表記は原文のまま。町会区域のポリゴンではない。"
+  },
+  "associations": [
+    {
+      "name": "大手・丸の内町会",
+      "reading": "おおて・まるのうちちょうかい",
+      "officialAddress": "丸の内一・二・三丁目、大手町一・二丁目",
+      "federation": "麹町出張所地区連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "有楽町町会",
+      "reading": "ゆうらくちょうちょうかい",
+      "officialAddress": "有楽町一・二丁目",
+      "federation": "麹町出張所地区連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "内幸町町会",
+      "reading": "うちさいわいちょうちょうかい",
+      "officialAddress": "内幸町一・二丁目",
+      "federation": "麹町出張所地区連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "霞が関三丁目町会",
+      "reading": "かすみがせきさんちょうめちょうかい",
+      "officialAddress": "霞が関三丁目",
+      "federation": "麹町出張所地区連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "永田町町会",
+      "reading": "ながたちょうちょうかい",
+      "officialAddress": "永田町一・二丁目",
+      "federation": "麹町出張所地区連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "隼町町会",
+      "reading": "はやぶさちょうちょうかい",
+      "officialAddress": "隼町",
+      "federation": "麹町出張所地区連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "平河町一丁目町会",
+      "reading": "ひらかわちょういっちょうめちょうかい",
+      "officialAddress": "平河町一丁目",
+      "federation": "麹町出張所地区連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "平河町二丁目町会",
+      "reading": "ひらかわちょうにちょうめちょうかい",
+      "officialAddress": "平河町二丁目",
+      "federation": "麹町出張所地区連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "麹町一丁目町会",
+      "reading": "こうじまちいっちょうめちょうかい",
+      "officialAddress": "麹町一丁目",
+      "federation": "麹町出張所地区連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "麹町二丁目町会",
+      "reading": "こうじまちにちょうめちょうかい",
+      "officialAddress": "麹町二丁目",
+      "federation": "麹町出張所地区連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "麹町三丁目町会",
+      "reading": "こうじまちさんちょうめちょうかい",
+      "officialAddress": "麹町三丁目",
+      "federation": "麹町出張所地区連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "麹町四丁目町会",
+      "reading": "こうじまちよんちょうめちょうかい",
+      "officialAddress": "麹町四丁目",
+      "federation": "麹町出張所地区連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "麹町五丁目町会",
+      "reading": "こうじまちごちょうめちょうかい",
+      "officialAddress": "麹町五丁目",
+      "federation": "麹町出張所地区連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "麹町六丁目町会",
+      "reading": "こうじまちろくちょうめちょうかい",
+      "officialAddress": "麹町六丁目",
+      "federation": "麹町出張所地区連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "紀尾井町町会",
+      "reading": "きおいちょうちょうかい",
+      "officialAddress": "紀尾井町（上智大学、会館、教会、グラウンド含む）",
+      "federation": "麹町出張所地区連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "一番町町会",
+      "reading": "いちばんちょうちょうかい",
+      "officialAddress": "一番町",
+      "federation": "麹町出張所地区連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "二番町町会",
+      "reading": "にばんちょうちょうかい",
+      "officialAddress": "二番町",
+      "federation": "麹町出張所地区連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "三番町町会",
+      "reading": "さんばんちょうちょうかい",
+      "officialAddress": "三番町",
+      "federation": "麹町出張所地区連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "四番町町会",
+      "reading": "よんばんちょうちょうかい",
+      "officialAddress": "四番町",
+      "federation": "麹町出張所地区連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "五番町町会",
+      "reading": "ごばんちょうちょうかい",
+      "officialAddress": "五番町",
+      "federation": "麹町出張所地区連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "六番町町会",
+      "reading": "ろくばんちょうちょうかい",
+      "officialAddress": "六番町",
+      "federation": "麹町出張所地区連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "九段一丁目町会",
+      "reading": "くだんいっちょうめちょうかい",
+      "officialAddress": "九段北一丁目1～7番・11～15番、九段南一丁目",
+      "federation": "富士見地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "九段二丁目町会",
+      "reading": "くだんにちょうめちょうかい",
+      "officialAddress": "九段北二丁目、九段南二丁目",
+      "federation": "富士見地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "九段三丁目町会",
+      "reading": "くだんさんちょうめちょうかい",
+      "officialAddress": "九段北三丁目、九段南三丁目",
+      "federation": "富士見地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "九段四丁目町会",
+      "reading": "くだんよんちょうめちょうかい",
+      "officialAddress": "九段北四丁目、九段南四丁目",
+      "federation": "富士見地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "富士見一丁目町会",
+      "reading": "ふじみいっちょうめちょうかい",
+      "officialAddress": "富士見一丁目",
+      "federation": "富士見地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "富士見二丁目町会",
+      "reading": "ふじみにちょうめちょうかい",
+      "officialAddress": "富士見二丁目",
+      "federation": "富士見地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "飯田町町会",
+      "reading": "いいだまちちょうかい",
+      "officialAddress": "飯田橋一・二丁目、九段北一丁目8～10番",
+      "federation": "富士見地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "飯田橋町会",
+      "reading": "いいだばしちょうかい",
+      "officialAddress": "飯田橋三・四丁目",
+      "federation": "富士見地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "北の丸（準）町会",
+      "reading": "きたのまるちょうかい",
+      "officialAddress": "北の丸公園",
+      "federation": "富士見地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "皇居内（準）町会",
+      "reading": "こうきょないちょうかい",
+      "officialAddress": "千代田（皇居内）",
+      "federation": "富士見地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "神保町一丁目町会",
+      "reading": "じんぼうちょういっちょうめちょうかい",
+      "officialAddress": "神田神保町一丁目の奇数番地",
+      "federation": "神保町地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "神保町一丁目北部町会",
+      "reading": "じんぼうちょういっちょうめほくぶちょうかい",
+      "officialAddress": "神田神保町一丁目の偶数番地",
+      "federation": "神保町地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "神西町会",
+      "reading": "じんせいちょうかい",
+      "officialAddress": "神田神保町二丁目2・12～30と42～48の偶数番地、西神田二丁目1・2・7・8番",
+      "federation": "神保町地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "北神町会",
+      "reading": "きたじんちょうかい",
+      "officialAddress": "神田神保町二丁目4～10と32～40の偶数番地",
+      "federation": "神保町地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "神保町三丁目町会",
+      "reading": "じんぼうちょうさんちょうめちょうかい",
+      "officialAddress": "神田神保町三丁目",
+      "federation": "神保町地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "西神田町会",
+      "reading": "にしかんだちょうかい",
+      "officialAddress": "西神田一丁目、西神田二丁目3～6番",
+      "federation": "神保町地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "西神田三丁目町会",
+      "reading": "にしかんださんちょうめちょうかい",
+      "officialAddress": "西神田三丁目",
+      "federation": "神保町地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "神田三崎町一丁目町会",
+      "reading": "かんだみさきちょういっちょうめちょうかい",
+      "officialAddress": "神田三崎町一丁目、神田三崎町二丁目1・8・9・22番（1～7号）",
+      "federation": "神保町地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "神田三崎町町会",
+      "reading": "かんだみさきちょうちょうかい",
+      "officialAddress": "神田三崎町二丁目2～7・10～21・22番（1～7号を除く）、神田三崎町三丁目",
+      "federation": "神保町地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "神田猿楽町町会",
+      "reading": "かんださるがくちょうちょうかい",
+      "officialAddress": "神田猿楽町一・二丁目",
+      "federation": "神保町地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "一神町会",
+      "reading": "いちじんちょうかい",
+      "officialAddress": "神田神保町二丁目の奇数番地、一ツ橋二丁目",
+      "federation": "神保町地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "駿河台西町会",
+      "reading": "するがだいにしちょうかい",
+      "officialAddress": "神田駿河台一・二・四丁目5番地",
+      "federation": "神保町地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "錦町一丁目町会",
+      "reading": "にしきちょういっちょうめちょうかい",
+      "officialAddress": "神田錦町一丁目",
+      "federation": "神田公園地区連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "神田錦町二丁目町会",
+      "reading": "かんだにしきちょうにちょうめちょうかい",
+      "officialAddress": "神田錦町二丁目",
+      "federation": "神田公園地区連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "錦町三丁目町会",
+      "reading": "にしきちょうさんちょうめちょうかい",
+      "officialAddress": "神田錦町三丁目1～19までの奇数番地・20～24・26・28",
+      "federation": "神田公園地区連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "錦町三丁目第一町会",
+      "reading": "にしきちょうさんちょうめだいいちちょうかい",
+      "officialAddress": "神田錦町三丁目2～18までの偶数番地",
+      "federation": "神田公園地区連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "小川町一丁目南部町会",
+      "reading": "おがわまちいっちょうめなんぶちょうかい",
+      "officialAddress": "神田小川町一丁目1～11までの奇数番地",
+      "federation": "神田公園地区連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "小川町二丁目南部町会",
+      "reading": "おがわまちにちょうめなんぶちょうかい",
+      "officialAddress": "神田小川町二丁目1・3・5",
+      "federation": "神田公園地区連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "小川町三丁目南部町会",
+      "reading": "おがわまちさんちょうめなんぶちょうかい",
+      "officialAddress": "神田小川町三丁目1～11までの奇数番地",
+      "federation": "神田公園地区連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "小川町北部一丁目町会",
+      "reading": "おがわまちほくぶいっちょうめちょうかい",
+      "officialAddress": "神田小川町一丁目2～10までの偶数番地",
+      "federation": "神田公園地区連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "小川町北部二丁目町会",
+      "reading": "おがわまちほくぶにちょうめちょうかい",
+      "officialAddress": "神田小川町二丁目2～14までの偶数番地",
+      "federation": "神田公園地区連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "小川町北三町会",
+      "reading": "おがわまちきたさんちょうかい",
+      "officialAddress": "神田小川町三丁目2・4・6・24・26・28",
+      "federation": "神田公園地区連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "小川町三丁目西町会",
+      "reading": "おがわまちさんちょうめにしちょうかい",
+      "officialAddress": "神田小川町三丁目8～22までの偶数番地",
+      "federation": "神田公園地区連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "内神田美土代町会",
+      "reading": "うちかんだみとしろちょうかい",
+      "officialAddress": "神田美土代町、内神田一丁目2～4・12～15",
+      "federation": "神田公園地区連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "司町一丁目町会",
+      "reading": "つかさまちいっちょうめちょうかい",
+      "officialAddress": "内神田一丁目9～11・16～18、内神田二丁目10～12・15",
+      "federation": "神田公園地区連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "司町二丁目町会",
+      "reading": "つかさまちにちょうめちょうかい",
+      "officialAddress": "神田司町二丁目",
+      "federation": "神田公園地区連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "内神田旭町々会",
+      "reading": "うちかんだあさひちょうちょうかい",
+      "officialAddress": "内神田二丁目8・9・13・14・16、内神田三丁目5・6・8～11・15・16・24",
+      "federation": "神田公園地区連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "内神田鎌倉町会",
+      "reading": "うちかんだかまくらちょうかい",
+      "officialAddress": "内神田一丁目1番5～9・12・14号、5～8、内神田二丁目1～7、内神田三丁目1～4",
+      "federation": "神田公園地区連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "多町一丁目町会",
+      "reading": "たちょういっちょうめちょうかい",
+      "officialAddress": "内神田三丁目7・12・13・14・17・18・22・23",
+      "federation": "神田公園地区連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "多町二丁目町会",
+      "reading": "たちょうにちょうめちょうかい",
+      "officialAddress": "神田多町二丁目",
+      "federation": "神田公園地区連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "神田鍛冶三会町会",
+      "reading": "かんだかじさんかいちょうかい",
+      "officialAddress": "神田鍛冶町三丁目、内神田三丁目19～21",
+      "federation": "神田公園地区連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "神田橋町会",
+      "reading": "かんだばしちょうかい",
+      "officialAddress": "内神田一丁目1番1～4号",
+      "federation": "神田公園地区連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "駿河台東部町会",
+      "reading": "するがだいとうぶちょうかい",
+      "officialAddress": "神田駿河台三丁目、四丁目（5番地除く）",
+      "federation": "万世橋地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "淡路町一丁目町会",
+      "reading": "あわじちょういっちょうめちょうかい",
+      "officialAddress": "神田淡路町一丁目奇数番地",
+      "federation": "万世橋地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "淡路町二丁目町会",
+      "reading": "あわじちょうにちょうめちょうかい",
+      "officialAddress": "神田淡路町二丁目1～29までの奇数番地、101～116番地",
+      "federation": "万世橋地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "須田町一丁目南部町会",
+      "reading": "すだちょういっちょうめなんぶちょうかい",
+      "officialAddress": "神田須田町一丁目5・7・16～34までの偶数番地",
+      "federation": "万世橋地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "須田町中部町会",
+      "reading": "すだちょうちゅうぶちょうかい",
+      "officialAddress": "神田須田町一丁目2～14までの偶数番地",
+      "federation": "万世橋地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "須田町北部町会",
+      "reading": "すだちょうほくぶちょうかい",
+      "officialAddress": "神田須田町一丁目1・3・9～25までの奇数番地・神田淡路町一丁目2・4番地、神田淡路町二丁目2～12までの偶数番地",
+      "federation": "万世橋地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "外神田一丁目万世橋町会",
+      "reading": "そとかんだいっちょうめまんせいばしちょうかい",
+      "officialAddress": "外神田一丁目1番8～14号、4番9～17号、2・10～17番、外神田四丁目1番",
+      "federation": "万世橋地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "神田旅籠町会",
+      "reading": "かんだはたごちょうかい",
+      "officialAddress": "外神田一丁目1番5～7号、4番1～8・18～23号、3・5～9番、外神田三丁目1・12・13番",
+      "federation": "万世橋地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "神田金澤町会",
+      "reading": "かんだかなざわちょうかい",
+      "officialAddress": "外神田三丁目2・3・4・11番",
+      "federation": "万世橋地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "神臺会",
+      "reading": "じんだいかい",
+      "officialAddress": "外神田二丁目5番2～12号、6～9番（7番1号、4号一部除く）",
+      "federation": "万世橋地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "神田同朋町会",
+      "reading": "かんだどうぼうちょうかい",
+      "officialAddress": "外神田二丁目10～15番、外神田六丁目1・2番、3番3・4・7・8号",
+      "federation": "万世橋地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "宮本町会",
+      "reading": "みやもとちょうかい",
+      "officialAddress": "外神田二丁目16～19（7番1号、4号一部含む）",
+      "federation": "万世橋地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "神田末廣町会",
+      "reading": "かんだすえひろちょうかい",
+      "officialAddress": "外神田三丁目5～10、14～16番",
+      "federation": "万世橋地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "神田五軒町々会",
+      "reading": "かんだごけんちょうちょうかい",
+      "officialAddress": "外神田六丁目3番5・6号、4～16番",
+      "federation": "万世橋地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "神田松住町会",
+      "reading": "かんだまつずみちょうかい",
+      "officialAddress": "外神田二丁目1～4番、5番1・13～15号",
+      "federation": "万世橋地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "神田田代町会",
+      "reading": "かんだたしろちょうかい",
+      "officialAddress": "外神田四丁目2～5番",
+      "federation": "万世橋地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "神田松富町会",
+      "reading": "かんだまつとみちょうかい",
+      "officialAddress": "外神田四丁目6～13番",
+      "federation": "万世橋地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "神田栄町会",
+      "reading": "かんださかえちょうかい",
+      "officialAddress": "外神田五丁目1・6番",
+      "federation": "万世橋地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "神田元佐久間町会",
+      "reading": "かんだもとさくまちょうかい",
+      "officialAddress": "外神田五丁目2・5番",
+      "federation": "万世橋地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "神田亀住町会",
+      "reading": "かんだかめずみちょうかい",
+      "officialAddress": "外神田五丁目3・4番",
+      "federation": "万世橋地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "神田山本町会",
+      "reading": "かんだやまもとちょうかい",
+      "officialAddress": "外神田一丁目18番、外神田四丁目14番",
+      "federation": "万世橋地区町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "鍛冶町一丁目町会",
+      "reading": "かじちょういっちょうめちょうかい",
+      "officialAddress": "鍛冶町一丁目",
+      "federation": "神田駅東連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "鍛冶町二丁目町会",
+      "reading": "かじちょうにちょうめちょうかい",
+      "officialAddress": "鍛冶町二丁目",
+      "federation": "神田駅東連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "昭和町会",
+      "reading": "しょうわちょうかい",
+      "officialAddress": "神田西福田町、神田美倉町",
+      "federation": "神田駅東連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "北乗物町町会",
+      "reading": "きたのりものちょうちょうかい",
+      "officialAddress": "神田北乗物町",
+      "federation": "神田駅東連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "紺屋町南町会",
+      "reading": "こんやちょうみなみちょうかい",
+      "officialAddress": "神田紺屋町1～25番地",
+      "federation": "神田駅東連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "紺屋町北部町会",
+      "reading": "こんやちょうほくぶちょうかい",
+      "officialAddress": "神田紺屋町26～48番地",
+      "federation": "神田駅東連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "神田富山町会",
+      "reading": "かんだとみやまちょうかい",
+      "officialAddress": "神田富山町",
+      "federation": "神田駅東連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "東松下町々会",
+      "reading": "ひがしまつしたちょうちょうかい",
+      "officialAddress": "神田東松下町",
+      "federation": "神田駅東連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "神田須田町二丁目町会",
+      "reading": "かんだすだちょうにちょうめちょうかい",
+      "officialAddress": "神田須田町二丁目",
+      "federation": "神田駅東連合町会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "岩本町三丁目町会",
+      "reading": "いわもとちょうさんちょうめちょうかい",
+      "officialAddress": "岩本町三丁目、神田岩本町",
+      "federation": "岩本町東神田町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "神田松枝町会",
+      "reading": "かんだまつえだちょうかい",
+      "officialAddress": "岩本町二丁目5・6・7・10・11・12番",
+      "federation": "岩本町東神田町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "岩本町二丁目岩井会",
+      "reading": "いわもとちょうにちょうめいわいかい",
+      "officialAddress": "岩本町二丁目8・9・18番、19番1・2号",
+      "federation": "岩本町東神田町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "神田大和町会",
+      "reading": "かんだやまとちょうかい",
+      "officialAddress": "岩本町二丁目13～17番、19番（1・2号除く）",
+      "federation": "岩本町東神田町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "神田東紺町会",
+      "reading": "かんだとうこんちょうかい",
+      "officialAddress": "神田東紺屋町、岩本町二丁目1～4番",
+      "federation": "岩本町東神田町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "岩本町一丁目町会",
+      "reading": "いわもとちょういっちょうめちょうかい",
+      "officialAddress": "岩本町一丁目",
+      "federation": "岩本町東神田町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "東神田町会",
+      "reading": "ひがしかんだちょうかい",
+      "officialAddress": "東神田一丁目1～5番・12～17番、東神田二丁目8～10番",
+      "federation": "岩本町東神田町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "神田豊島町会",
+      "reading": "かんだとしまちょうかい",
+      "officialAddress": "東神田一丁目6～11番、東神田二丁目1～7番",
+      "federation": "岩本町東神田町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "神田佐久間町一丁目町会",
+      "reading": "かんださくまちょういっちょうめちょうかい",
+      "officialAddress": "神田佐久間町一丁目",
+      "federation": "秋葉原東部町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "神田佐久二平河町会",
+      "reading": "かんださくにひらかわちょうかい",
+      "officialAddress": "神田佐久間町二丁目、神田平河町、神田佐久間河岸45～55号地",
+      "federation": "秋葉原東部町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "神田佐久間町三丁目町会",
+      "reading": "かんださくまちょうさんちょうめちょうかい",
+      "officialAddress": "神田佐久間町三丁目、神田佐久間河岸59～78号地",
+      "federation": "秋葉原東部町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "神田佐久間町四丁目町会",
+      "reading": "かんださくまちょうよんちょうめちょうかい",
+      "officialAddress": "神田佐久間町四丁目、神田佐久間河岸81～92号地",
+      "federation": "秋葉原東部町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "東神田三丁目町会",
+      "reading": "ひがしかんださんちょうめちょうかい",
+      "officialAddress": "東神田三丁目",
+      "federation": "秋葉原東部町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "神田和泉町町会",
+      "reading": "かんだいずみちょうちょうかい",
+      "officialAddress": "神田和泉町",
+      "federation": "秋葉原東部町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "神田松永町町会",
+      "reading": "かんだまつながちょうちょうかい",
+      "officialAddress": "神田松永町、神田花岡町",
+      "federation": "秋葉原東部町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    },
+    {
+      "name": "神田練塀町町会",
+      "reading": "かんだねりべいちょうちょうかい",
+      "officialAddress": "神田練塀町、神田相生町",
+      "federation": "秋葉原東部町会連合会",
+      "sourceUrl": "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html",
+      "sourceUpdated": "2026-07-31"
+    }
+  ]
+}

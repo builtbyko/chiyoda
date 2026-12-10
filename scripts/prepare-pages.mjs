@@ -30,6 +30,7 @@ const layerFiles = [
   "special-zones.json",
   "redevelopment.json",
   "urban-change-projects.json",
+  "chokai-areas.json",
   "chiyoda-regions.json",
   "landscape-properties.json",
   "functional-kaiwai.json",

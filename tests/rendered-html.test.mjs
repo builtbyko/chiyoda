@@ -86,7 +86,7 @@ test("server-renders the Chiyoda and adjacent wards atlas shell", async () => {
     ["国の区域指定", ["特定都市再生緊急整備地域"]],
     ["都市計画", ["地区計画", "都市計画道路", "高度地区", "都市計画の特例（容積・再開発等）"]],
     ["再開発・まちづくり", ["再開発・大規模建替え", "地域まちづくり（検討・方針）", "エリアマネジメント・まちづくり団体"]],
-    ["地域・歴史", ["千代田区の7地域", "都市機能・文化の界隈", "歴史・文化資源"]],
+    ["地域・歴史", ["町会区域（3地区）", "千代田区の7地域", "都市機能・文化の界隈", "歴史・文化資源"]],
     ["土地利用・規制", ["用途地域", "実土地利用", "防火指定"]],
     ["交通・公共空間", ["鉄道・駅", "主要道路", "駅出入口", "地下歩行リンク", "公園・緑地", "公開空地"]],
     ["都市構造", ["地形・陰影", "坂", "建物高さ", "町丁目境界"]],
@@ -94,13 +94,30 @@ test("server-renders the Chiyoda and adjacent wards atlas shell", async () => {
     ["防災", ["洪水浸水", "指定避難所"]],
   ]);
   const sidebar = html.slice(html.indexOf('id="layer-panel"'), html.indexOf('class="map-stage"'));
-  assert.equal([...sidebar.matchAll(/class="toggle-row /g)].length, 29);
-  assert.equal([...sidebar.matchAll(/class="switch"/g)].length, 29);
+  assert.equal([...sidebar.matchAll(/class="toggle-row /g)].length, 30);
+  assert.equal([...sidebar.matchAll(/class="switch"/g)].length, 30);
   assert.doesNotMatch(sidebar, /segment-button|area-choice-grid|<select/);
   assert.doesNotMatch(html, /界隈（都市機能・文化）/);
   assert.doesNotMatch(html, /<span>まちの記憶(?:保存プレート)?<\/span>/);
   assert.doesNotMatch(html, /表示なし/);
   assert.doesNotMatch(html, /計画・変化<\/h2>/);
+});
+
+test("three area association layer follows the ward's official names", async () => {
+  const [registry, layer] = await Promise.all([
+    readFile(new URL("../scripts/data/chiyoda-chokai-list.json", import.meta.url), "utf8").then(JSON.parse),
+    readFile(new URL("../public/data/layers/chokai-areas.json", import.meta.url), "utf8").then(JSON.parse),
+  ]);
+  const nishikiNames = new Set(["錦町一丁目町会", "神田錦町二丁目町会", "錦町三丁目町会", "錦町三丁目第一町会"]);
+  const official = registry.associations
+    .filter(({ federation, name }) =>
+      ["神保町地区町会連合会", "富士見地区町会連合会"].includes(federation) || nishikiNames.has(name))
+    .map(({ name }) => name).sort();
+  assert.equal(official.length, 26);
+  assert.deepEqual(layer.features.map(({ properties }) => properties.n).sort(), official);
+  assert.ok(layer.features.every(({ properties, geometry }) =>
+    properties.address && properties.sourceUrl === registry.source.url &&
+    ["Polygon", "MultiPolygon"].includes(geometry.type) && geometry.coordinates.length > 0));
 });
 
 test("map data includes the recommended reference layers", async () => {
@@ -381,7 +398,7 @@ test("desktop map keeps its low-cost rendering settings", async () => {
   assert.doesNotMatch(source, /id: `base-photo-\$\{option\.value\}`/);
   assert.match(source, /if \(!map\.getSource\(sourceId\) \|\| !map\.getLayer\("base-photo"\)\)/);
   assert.match(source, /\{ buffer: 64, tolerance: 1\.25 \}/);
-  assert.equal(source.match(/\.\.\.geoJsonOptions/g)?.length, 25);
+  assert.equal(source.match(/\.\.\.geoJsonOptions/g)?.length, 26);
   assert.equal(
     source.match(/"(?:fill|line|circle)-opacity": 0(?:,|\s*})/g)?.length,
     18,
