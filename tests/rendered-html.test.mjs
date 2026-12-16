@@ -55,6 +55,7 @@ test("server-renders the Chiyoda and adjacent wards atlas shell", async () => {
   assert.match(html, /都市計画の特例（容積・再開発等）/);
   assert.match(html, /<button(?=[^>]*aria-pressed="false")[^>]*><span>特定都市再生緊急整備地域<\/span>/);
   assert.match(html, /<button(?=[^>]*aria-pressed="false")[^>]*><span>再開発・大規模建替え<\/span>/);
+  assert.match(html, /<button(?=[^>]*aria-pressed="false")[^>]*><span>市街地再開発区域<\/span>/);
   assert.doesNotMatch(html, /<span>事業中の再開発<\/span>/);
   assert.match(html, /千代田区の7地域/);
   for (const label of ["都市機能・文化の界隈", "公開空地", "エリアマネジメント・まちづくり団体", "歴史・文化資源", "地形・陰影", "坂", "建物高さ", "駅出入口", "地下歩行リンク", "地域まちづくり（検討・方針）"]) {
@@ -78,7 +79,7 @@ test("server-renders the Chiyoda and adjacent wards atlas shell", async () => {
   assert.match(html, /都市計画<\/h2>/);
   assert.match(html, /再開発・まちづくり<\/h2>/);
   assert.match(html, /都市計画の区域・計画。事業の進捗ではありません。/);
-  assert.match(html, /再開発の点は参考位置です。/);
+  assert.match(html, /事業の区域と参考位置、地域の活動。/);
   const sections = [...html.matchAll(/class="section-title">([^<]+)<\/h2>/g)].map((match) => match[1]);
   assert.deepEqual(sections, ["町会", "国の区域指定", "都市計画", "再開発・まちづくり", "地域・歴史", "土地利用・規制", "交通・公共空間", "都市構造", "統計・参考", "防災"]);
   const menu = [...html.matchAll(/<section><h2 class="section-title">([^<]+)<\/h2>([\s\S]*?)<\/section>/g)].map(([, title, content]) => [title, [...content.matchAll(/<button[^>]*>(?:<span>)?([^<]+)/g)].map(([, label]) => label)]);
@@ -86,7 +87,7 @@ test("server-renders the Chiyoda and adjacent wards atlas shell", async () => {
     ["町会", ["町会区域"]],
     ["国の区域指定", ["特定都市再生緊急整備地域"]],
     ["都市計画", ["地区計画", "都市計画道路", "高度地区", "都市計画の特例（容積・再開発等）"]],
-    ["再開発・まちづくり", ["再開発・大規模建替え", "地域まちづくり（検討・方針）", "エリアマネジメント・まちづくり団体"]],
+    ["再開発・まちづくり", ["市街地再開発区域", "再開発・大規模建替え", "地域まちづくり（検討・方針）", "エリアマネジメント・まちづくり団体"]],
     ["地域・歴史", ["千代田区の7地域", "都市機能・文化の界隈", "歴史・文化資源"]],
     ["土地利用・規制", ["用途地域", "実土地利用", "防火指定"]],
     ["交通・公共空間", ["鉄道・駅", "主要道路", "駅出入口", "地下歩行リンク", "公園・緑地", "公開空地"]],
@@ -95,8 +96,8 @@ test("server-renders the Chiyoda and adjacent wards atlas shell", async () => {
     ["防災", ["洪水浸水", "指定避難所"]],
   ]);
   const sidebar = html.slice(html.indexOf('id="layer-panel"'), html.indexOf('class="map-stage"'));
-  assert.equal([...sidebar.matchAll(/class="toggle-row /g)].length, 30);
-  assert.equal([...sidebar.matchAll(/class="switch"/g)].length, 30);
+  assert.equal([...sidebar.matchAll(/class="toggle-row /g)].length, 31);
+  assert.equal([...sidebar.matchAll(/class="switch"/g)].length, 31);
   assert.doesNotMatch(sidebar, /segment-button|area-choice-grid|<select/);
   assert.doesNotMatch(html, /界隈（都市機能・文化）/);
   assert.doesNotMatch(html, /<span>まちの記憶(?:保存プレート)?<\/span>/);
@@ -118,6 +119,18 @@ test("four area association layer follows the ward's official names", async () =
   assert.deepEqual(layer.features.map(({ properties }) => properties.n).sort(), official);
   assert.ok(layer.features.every(({ properties, geometry }) =>
     properties.address && properties.sourceUrl === registry.source.url &&
+    ["Polygon", "MultiPolygon"].includes(geometry.type) && geometry.coordinates.length > 0));
+});
+
+test("redevelopment areas cover every district on the ward's February 2026 map", async () => {
+  const layer = JSON.parse(await readFile(new URL("../public/data/layers/redevelopment-areas.json", import.meta.url), "utf8"));
+  const features = layer.features;
+  assert.equal(features.length, 26);
+  assert.deepEqual(features.map(({ properties }) => properties.no).sort((a, b) => a - b), Array.from({ length: 26 }, (_, i) => i + 1));
+  assert.equal(features.filter(({ properties }) => properties.status === "完了").length, 16);
+  assert.equal(features.filter(({ properties }) => properties.status === "事業中").length, 10);
+  assert.ok(features.every(({ properties, geometry }) =>
+    properties.n && properties.sourceUrl === "https://www.city.chiyoda.lg.jp/documents/4346/r802saikaihatsu.pdf" &&
     ["Polygon", "MultiPolygon"].includes(geometry.type) && geometry.coordinates.length > 0));
 });
 
@@ -399,7 +412,7 @@ test("desktop map keeps its low-cost rendering settings", async () => {
   assert.doesNotMatch(source, /id: `base-photo-\$\{option\.value\}`/);
   assert.match(source, /if \(!map\.getSource\(sourceId\) \|\| !map\.getLayer\("base-photo"\)\)/);
   assert.match(source, /\{ buffer: 64, tolerance: 1\.25 \}/);
-  assert.equal(source.match(/\.\.\.geoJsonOptions/g)?.length, 26);
+  assert.equal(source.match(/\.\.\.geoJsonOptions/g)?.length, 27);
   assert.equal(
     source.match(/"(?:fill|line|circle)-opacity": 0(?:,|\s*})/g)?.length,
     18,
