@@ -56,6 +56,7 @@ test("server-renders the Chiyoda and adjacent wards atlas shell", async () => {
   assert.match(html, /<button(?=[^>]*aria-pressed="false")[^>]*><span>特定都市再生緊急整備地域<\/span>/);
   assert.match(html, /<button(?=[^>]*aria-pressed="false")[^>]*><span>再開発・大規模建替え<\/span>/);
   assert.match(html, /<button(?=[^>]*aria-pressed="false")[^>]*><span>市街地再開発区域<\/span>/);
+  assert.match(html, /<button(?=[^>]*aria-pressed="false")[^>]*><span>検討中の開発地区<\/span>/);
   assert.doesNotMatch(html, /<span>事業中の再開発<\/span>/);
   assert.match(html, /千代田区の7地域/);
   for (const label of ["都市機能・文化の界隈", "公開空地", "エリアマネジメント・まちづくり団体", "歴史・文化資源", "地形・陰影", "坂", "建物高さ", "駅出入口", "地下歩行リンク", "地域まちづくり（検討・方針）"]) {
@@ -87,7 +88,7 @@ test("server-renders the Chiyoda and adjacent wards atlas shell", async () => {
     ["町会", ["町会区域"]],
     ["国の区域指定", ["特定都市再生緊急整備地域"]],
     ["都市計画", ["地区計画", "都市計画道路", "高度地区", "都市計画の特例（容積・再開発等）"]],
-    ["再開発・まちづくり", ["市街地再開発区域", "再開発・大規模建替え", "地域まちづくり（検討・方針）", "エリアマネジメント・まちづくり団体"]],
+    ["再開発・まちづくり", ["市街地再開発区域", "検討中の開発地区", "再開発・大規模建替え", "地域まちづくり（検討・方針）", "エリアマネジメント・まちづくり団体"]],
     ["地域・歴史", ["千代田区の7地域", "都市機能・文化の界隈", "歴史・文化資源"]],
     ["土地利用・規制", ["用途地域", "実土地利用", "防火指定"]],
     ["交通・公共空間", ["鉄道・駅", "主要道路", "駅出入口", "地下歩行リンク", "公園・緑地", "公開空地"]],
@@ -96,8 +97,8 @@ test("server-renders the Chiyoda and adjacent wards atlas shell", async () => {
     ["防災", ["洪水浸水", "指定避難所"]],
   ]);
   const sidebar = html.slice(html.indexOf('id="layer-panel"'), html.indexOf('class="map-stage"'));
-  assert.equal([...sidebar.matchAll(/class="toggle-row /g)].length, 31);
-  assert.equal([...sidebar.matchAll(/class="switch"/g)].length, 31);
+  assert.equal([...sidebar.matchAll(/class="toggle-row /g)].length, 32);
+  assert.equal([...sidebar.matchAll(/class="switch"/g)].length, 32);
   assert.doesNotMatch(sidebar, /segment-button|area-choice-grid|<select/);
   assert.doesNotMatch(html, /界隈（都市機能・文化）/);
   assert.doesNotMatch(html, /<span>まちの記憶(?:保存プレート)?<\/span>/);
@@ -129,9 +130,22 @@ test("redevelopment areas cover every district on the ward's February 2026 map",
   assert.deepEqual(features.map(({ properties }) => properties.no).sort((a, b) => a - b), Array.from({ length: 26 }, (_, i) => i + 1));
   assert.equal(features.filter(({ properties }) => properties.status === "完了").length, 16);
   assert.equal(features.filter(({ properties }) => properties.status === "事業中").length, 10);
+  assert.equal(features.filter(({ properties }) => properties.progress === "工事中").length, 3);
+  assert.equal(features.filter(({ properties }) => properties.progress === "事業中").length, 4);
+  assert.equal(features.filter(({ properties }) => properties.progress === "都市計画決定").length, 3);
+  assert.ok(features.slice(16).every(({ properties }) => properties.infoSourceDate === "2026-02-27" && properties.areaHa > 0));
+  assert.match(features[20].properties.infoNote, /地区全体.*街区南地区/);
   assert.ok(features.every(({ properties, geometry }) =>
     properties.n && properties.sourceUrl === "https://www.city.chiyoda.lg.jp/documents/4346/r802saikaihatsu.pdf" &&
     ["Polygon", "MultiPolygon"].includes(geometry.type) && geometry.coordinates.length > 0));
+});
+
+test("seven study projects are labeled reference points with source areas", async () => {
+  const layer = JSON.parse(await readFile(new URL("../public/data/layers/redevelopment-study-points.json", import.meta.url), "utf8"));
+  assert.deepEqual(layer.features.map(({ properties }) => properties.code).sort(), ["F", "H", "I", "J", "P", "Q", "R"]);
+  assert.ok(layer.features.every(({ properties, geometry }) =>
+    properties.status === "検討中" && properties.areaHa > 0 && properties.sourceDate === "2026-02-27" &&
+    properties.locationQuality === "現況図の参考位置" && geometry.type === "Point"));
 });
 
 test("map data includes the recommended reference layers", async () => {
@@ -415,7 +429,7 @@ test("desktop map keeps its low-cost rendering settings", async () => {
   assert.equal(source.match(/\.\.\.geoJsonOptions/g)?.length, 27);
   assert.equal(
     source.match(/"(?:fill|line|circle)-opacity": 0(?:,|\s*})/g)?.length,
-    18,
+    19,
   );
   assert.doesNotMatch(source, /"(?:fill|line|circle)-opacity": 0\.01/);
   assert.match(source, /urbanPlanningRoads: false/);

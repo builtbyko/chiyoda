@@ -1,0 +1,160 @@
+{
+  "sourceTitle": "千代田区 環境まちづくり部 資料3「地域まちづくりの動向」／市街地再開発事業地区諸元一覧",
+  "sourceDate": "2026-02-27",
+  "sourceUrl": "https://gikai-chiyoda-tokyo.jp/katsudou/nittei/",
+  "sourceFile": "20260227kanmachishiryou.pdf",
+  "note": "区域面積は資料の『約』を保持した概数。計画内容等は今後変更となる可能性がある。",
+  "projects": [
+    {
+      "code": "K", "officialName": "内神田一丁目南部地区", "mapNo": 18,
+      "status": "工事中", "stage": "着工済み", "address": "内神田一丁目",
+      "areaHa": 1.0, "areaApproximate": true,
+      "grossFloorAreaSqm": 85200, "grossFloorAreaApproximate": true,
+      "maxHeightM": 130, "plannedFarPct": 1400,
+      "uses": "事務所、貢献施設、店舗、駐車場",
+      "schedule": "令和4年度工事着工、令和8年度工事完了予定",
+      "note": "現況図の18番『内神田一丁目地区』と名称が異なる。",
+      "sourcePage": 2
+    },
+    {
+      "code": "L", "officialName": "大手町二丁目常盤橋地区", "mapNo": 17,
+      "status": "工事中", "stage": "着工済み", "address": "大手町二丁目・中央区八重洲一丁目",
+      "areaHa": 3.1, "areaApproximate": true,
+      "grossFloorAreaSqm": 740000, "grossFloorAreaApproximate": true,
+      "maxHeightM": 390, "plannedFarPct": 1860,
+      "uses": "事務所、店舗、駐車場、変電所、下水ポンプ場等",
+      "schedule": "平成29年4月工事着工、令和9年度工事完了予定",
+      "sourcePage": 2
+    },
+    {
+      "code": "M", "officialName": "内幸町一丁目地区", "mapNo": null, "relatedMapNo": 21,
+      "status": "工事中", "stage": "着工済み", "address": "内幸町一丁目",
+      "areaHa": 6.5, "areaApproximate": true,
+      "grossFloorAreaSqm": 1100000, "grossFloorAreaApproximate": true,
+      "maxHeightM": 230, "plannedFarPct": "北地区1340、中地区1320、南地区1340",
+      "uses": "ホテル、宴会場、オフィス、商業、サービスアパートメント、音楽ホール等",
+      "schedule": "令和19年度全体完成予定",
+      "note": "現況図の21番『内幸町一丁目街区南地区』より広い地区全体の諸元。21番の約1.95haの概略ポリゴンにこの6.5haを同一区域として結合しない。",
+      "sourcePage": 2
+    },
+    {
+      "code": "C", "officialName": "飯田橋駅東地区", "mapNo": 20,
+      "status": "事業中", "stage": "組合設立認可～権利変換認可", "address": "飯田橋三丁目",
+      "areaHa": 0.7, "areaApproximate": true,
+      "grossFloorAreaSqm": 45700, "grossFloorAreaApproximate": true,
+      "maxHeightM": 130, "plannedFarPct": 1100,
+      "uses": "事務所、店舗、住宅、子育て支援施設",
+      "schedule": "権利変換認可、事業着手に向けて調整中",
+      "sourcePage": 2
+    },
+    {
+      "code": "G", "officialName": "神田小川町三丁目西部南地区", "mapNo": 19,
+      "status": "事業中", "stage": "組合設立認可～権利変換認可", "address": "神田小川町三丁目",
+      "areaHa": 0.6, "areaApproximate": true,
+      "grossFloorAreaSqm": 30300, "grossFloorAreaApproximate": true,
+      "maxHeightM": 110, "plannedFarPct": 1019,
+      "uses": "事務所、店舗、住宅",
+      "schedule": "権利変換認可、事業着手に向けて調整中",
+      "sourcePage": 2
+    },
+    {
+      "code": "E", "officialName": "富士見二丁目3番地区", "mapNo": 22,
+      "status": "事業中", "stage": "組合設立認可～権利変換認可", "address": "富士見二丁目",
+      "areaHa": 0.5, "areaApproximate": true,
+      "grossFloorAreaSqm": 46200, "grossFloorAreaApproximate": true,
+      "maxHeightM": "A敷地130、B敷地40", "plannedFarPct": 850,
+      "uses": "事務所、店舗、共同住宅、子育て支援施設、公共施設",
+      "schedule": "権利変換認可、事業着手に向けて調整中",
+      "sourcePage": 2
+    },
+    {
+      "code": "N", "officialName": "九段南一丁目地区", "mapNo": 23,
+      "status": "事業中", "stage": "組合設立認可～権利変換認可", "address": "九段南一丁目",
+      "areaHa": 1.0, "areaApproximate": true,
+      "grossFloorAreaSqm": 82200, "grossFloorAreaApproximate": true,
+      "maxHeightM": 170, "plannedFarPct": 1250,
+      "uses": "事務所、店舗、公共公益施設、駐車場等",
+      "schedule": "権利変換認可、事業着手に向けて調整中",
+      "sourcePage": 2
+    },
+    {
+      "code": "A", "officialName": "外神田一丁目南部地区", "mapNo": 24,
+      "status": "都市計画決定", "stage": "都市計画決定～組合設立認可", "address": "外神田一丁目",
+      "areaHa": 1.7, "areaApproximate": true,
+      "grossFloorAreaSqm": 115950, "grossFloorAreaApproximate": false,
+      "maxHeightM": 170, "plannedFarPct": 1250,
+      "uses": "事務所、店舗、宿泊、集会所",
+      "schedule": "組合設立に向けて調整中",
+      "sourcePage": 2
+    },
+    {
+      "code": "B", "officialName": "秋葉原駅前東地区", "mapNo": 26,
+      "status": "都市計画決定", "stage": "都市計画決定～組合設立認可", "address": "神田平河町、神田佐久間町二丁目",
+      "areaHa": 0.6, "areaApproximate": true,
+      "grossFloorAreaSqm": 52500, "grossFloorAreaApproximate": true,
+      "maxHeightM": 118, "plannedFarPct": "Aゾーン1150、Bゾーン850",
+      "uses": "事務所、住宅、店舗、駐車場等",
+      "schedule": "組合設立に向けて調整中",
+      "sourcePage": 2
+    },
+    {
+      "code": "D", "officialName": "飯田橋駅中央地区", "mapNo": 25,
+      "status": "都市計画決定", "stage": "都市計画決定～組合設立認可", "address": "飯田橋四丁目、富士見二丁目",
+      "areaHa": 1.1, "areaApproximate": true,
+      "grossFloorAreaSqm": "A街区約74,450㎡、B街区約25,530㎡", "grossFloorAreaApproximate": true,
+      "maxHeightM": "A街区150、B街区100", "plannedFarPct": "全体1250（A街区1500、B街区600）",
+      "uses": "A街区：事務所、店舗、駐車場等／B街区：住宅、店舗、駐車場等",
+      "schedule": "組合設立に向けて調整中",
+      "sourcePage": 2
+    },
+    {
+      "code": "F", "officialName": "飯田橋3-9周辺地区", "mapNo": null,
+      "status": "検討中", "stage": "検討中", "address": "飯田橋三丁目",
+      "areaHa": 0.8, "areaApproximate": true,
+      "grossFloorAreaSqm": null, "maxHeightM": null, "plannedFarPct": null, "uses": null, "schedule": null,
+      "sourcePage": 3
+    },
+    {
+      "code": "H", "officialName": "神田錦町三丁目南部東地区", "mapNo": null,
+      "status": "検討中", "stage": "検討中", "address": "神田錦町三丁目",
+      "areaHa": 2.9, "areaApproximate": true,
+      "grossFloorAreaSqm": null, "maxHeightM": null, "plannedFarPct": null, "uses": null, "schedule": null,
+      "sourcePage": 3
+    },
+    {
+      "code": "I", "officialName": "神田駅西口地区", "mapNo": null,
+      "status": "検討中", "stage": "検討中", "address": "内神田二丁目、三丁目",
+      "areaHa": 5.7, "areaApproximate": true,
+      "grossFloorAreaSqm": null, "maxHeightM": null, "plannedFarPct": null, "uses": null, "schedule": null,
+      "sourcePage": 3
+    },
+    {
+      "code": "J", "officialName": "鍛冶町二丁目地区", "mapNo": null,
+      "status": "検討中", "stage": "検討中", "address": "鍛冶町二丁目",
+      "areaHa": 4.3, "areaApproximate": true,
+      "grossFloorAreaSqm": null, "maxHeightM": null, "plannedFarPct": null, "uses": null, "schedule": null,
+      "sourcePage": 3
+    },
+    {
+      "code": "P", "officialName": "霞が関・虎ノ門地区", "mapNo": null,
+      "status": "検討中", "stage": "検討中", "address": "霞が関一丁目、港区虎ノ門一丁目",
+      "areaHa": 1.2, "areaApproximate": true,
+      "grossFloorAreaSqm": null, "maxHeightM": null, "plannedFarPct": null, "uses": null, "schedule": null,
+      "sourcePage": 3
+    },
+    {
+      "code": "Q", "officialName": "神田錦町二丁目・神田小川町二丁目地区", "mapNo": null,
+      "status": "検討中", "stage": "検討中", "address": "神田錦町二丁目、神田小川町二丁目",
+      "areaHa": 0.7, "areaApproximate": true,
+      "grossFloorAreaSqm": null, "maxHeightM": null, "plannedFarPct": null, "uses": null, "schedule": null,
+      "sourcePage": 3
+    },
+    {
+      "code": "R", "officialName": "飯田橋四丁目5・6・7番地区", "mapNo": null,
+      "status": "検討中", "stage": "検討中", "address": "飯田橋四丁目",
+      "areaHa": 1.0, "areaApproximate": true,
+      "grossFloorAreaSqm": null, "maxHeightM": null, "plannedFarPct": null, "uses": null, "schedule": null,
+      "sourcePage": 3
+    }
+  ]
+}

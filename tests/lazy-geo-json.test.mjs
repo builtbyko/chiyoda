@@ -62,6 +62,7 @@ for (const [key, filename, label] of [
   ["planningMovements", "planning-movements.json", "まちづくりの動き"],
   ["redevelopment", "urban-change-projects.json", "都市更新"],
   ["redevelopmentAreas", "redevelopment-areas.json", "市街地再開発区域"],
+  ["redevelopmentStudy", "redevelopment-study-points.json", "検討中の開発地区"],
   ["slopes", "slopes.json", "坂"],
 ]) {
   test(`${key} is not fetched until selected and is reused afterward`, async () => {

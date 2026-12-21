@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "public/data/layers/redevelopment-areas.json"
 PDF_POINTS = ROOT / "scripts/data/redevelopment-pdf-pixels.json"
 OPEN_SPACES = ROOT / "public/data/layers/open-spaces.json"
+STATUS_SNAPSHOT = ROOT / "scripts/data/redevelopment-status-2026-02.json"
 PDF_URL = "https://www.city.chiyoda.lg.jp/documents/4346/r802saikaihatsu.pdf"
 GIS_URL = "https://www.city.chiyoda.lg.jp/koho/machizukuri/toshi/walkable/yoso-bumpujokyo.html"
 
@@ -78,6 +79,11 @@ GIS_MATCHES = {
     16: "神田練塀町地区第一種市街地再開発事業",
 }
 
+STATUS_CODE_BY_AREA = {
+    17: "L", 18: "K", 19: "G", 20: "C", 21: "M",
+    22: "E", 23: "N", 24: "A", 25: "D", 26: "B",
+}
+
 
 def round_geometry(geom, *, simplify: bool = True):
     """Keep roughly decimetre resolution without oversized source polygons."""
@@ -89,6 +95,10 @@ def round_geometry(geom, *, simplify: bool = True):
 def build() -> dict:
     pixels = json.loads(PDF_POINTS.read_text(encoding="utf-8"))
     open_spaces = json.loads(OPEN_SPACES.read_text(encoding="utf-8"))["features"]
+    status_snapshot = json.loads(STATUS_SNAPSHOT.read_text(encoding="utf-8"))
+    project_specs = {item["code"]: item for item in status_snapshot["projects"]}
+    if len(project_specs) != 17 or any(code not in project_specs for code in STATUS_CODE_BY_AREA.values()):
+        raise ValueError("Expected 17 distinct projects and the ten mapped ongoing districts")
     features = []
     for number, name, status, facility in AREAS:
         if number in GIS_MATCHES:
@@ -116,10 +126,31 @@ def build() -> dict:
             properties["geometrySourceUrl"] = GIS_URL
         if facility:
             properties["facility"] = facility
+        if number in STATUS_CODE_BY_AREA:
+            spec = project_specs[STATUS_CODE_BY_AREA[number]]
+            properties.update({
+                "progress": spec["status"],
+                "address": spec["address"],
+                "areaHa": spec["areaHa"],
+                "grossFloorAreaSqm": spec["grossFloorAreaSqm"],
+                "grossFloorAreaApproximate": spec["grossFloorAreaApproximate"],
+                "maxHeightM": spec["maxHeightM"],
+                "plannedFarPct": spec["plannedFarPct"],
+                "uses": spec["uses"],
+                "schedule": spec["schedule"],
+                "infoSourceDate": status_snapshot["sourceDate"],
+                "infoSourceUrl": status_snapshot["sourceUrl"],
+                "infoSourcePage": spec["sourcePage"],
+            })
+            if number in (18, 21):
+                properties["infoProjectName"] = spec["officialName"]
+            if number == 18:
+                properties["infoNote"] = "新しい資料では「内神田一丁目南部地区」と表記されています。"
+            elif number == 21:
+                properties["specScope"] = "内幸町一丁目地区全体。着色区域は街区南地区のみ"
+                properties["infoNote"] = "区域面積・延床面積・高さは内幸町一丁目地区全体の計画値で、地図で着色した街区南地区より広い範囲です。"
         if number == 2:
             properties["note"] = "市街地再開発促進区域（現況図の注記）"
-        if number in (24, 25, 26):
-            properties["stage"] = "都市計画決定"
         features.append({"type": "Feature", "properties": properties, "geometry": round_geometry(geom)})
     # Shared colored outlines and the GIS comparison differ by a pixel or so.
     # Remove only these tiny alignment slivers; keep any substantive overlap.
