@@ -1,0 +1,220 @@
+{
+  "F": {
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            139.748066,
+            35.702272
+          ],
+          [
+            139.748886,
+            35.702226
+          ],
+          [
+            139.749037,
+            35.702079
+          ],
+          [
+            139.749007,
+            35.701644
+          ],
+          [
+            139.748848,
+            35.701481
+          ],
+          [
+            139.748601,
+            35.701343
+          ],
+          [
+            139.748104,
+            35.701576
+          ],
+          [
+            139.74799,
+            35.701938
+          ],
+          [
+            139.748066,
+            35.702272
+          ]
+        ]
+      ]
+    },
+    "sourceUrl": "https://www.toshiseibi.metro.tokyo.lg.jp/documents/d/toshiseibi/2025-08-07-162232-213#page=41",
+    "sourcePage": 41,
+    "sourceDate": "2025-07",
+    "geometryStatus": "東京都基盤整備計画のまちづくり想定エリアを概略図化",
+    "geometryNote": "東京都の基盤整備計画の着色範囲を近傍の道路・街区に合わせた概略。確定施行区域ではない。",
+    "tracedAreaSqm": 7532,
+    "sourceAreaHa": 0.8,
+    "supportUrl": "https://www.city.chiyoda.lg.jp/documents/4681/guideline-hosoku_1.pdf#page=3",
+    "supportLabel": "千代田区・飯田橋・富士見地域まちづくりガイドライン補足基準"
+  },
+  "H": {
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            139.761104,
+            35.69296
+          ],
+          [
+            139.762515,
+            35.692678
+          ],
+          [
+            139.762282,
+            35.690497
+          ],
+          [
+            139.760979,
+            35.691662
+          ],
+          [
+            139.761104,
+            35.69296
+          ]
+        ]
+      ]
+    },
+    "sourceUrl": "https://www.toshiseibi.metro.tokyo.lg.jp/documents/d/toshiseibi/gidai7740#page=37",
+    "sourcePage": 37,
+    "sourceDate": "2026-11-17",
+    "geometryStatus": "都市計画案の施行区域を概略トレース",
+    "geometryNote": "東京都議案の計画図1の太破線を道路交点で位置合わせした概略。約2.50ha。2026-02資料の検討範囲約2.9haとは範囲・基準日が異なる。都市計画決定・告示は未確認。",
+    "tracedAreaSqm": 24994,
+    "sourceAreaHa": 2.5
+  },
+  "I": {
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            139.767482,
+            35.692162
+          ],
+          [
+            139.769758,
+            35.692753
+          ],
+          [
+            139.770205,
+            35.691226
+          ],
+          [
+            139.769785,
+            35.690131
+          ],
+          [
+            139.767104,
+            35.690602
+          ],
+          [
+            139.767482,
+            35.692162
+          ]
+        ]
+      ]
+    },
+    "sourceUrl": "https://www.city.chiyoda.lg.jp/documents/7003/15kyogikai-chikensha.pdf#page=1",
+    "sourcePage": 1,
+    "sourceDate": "2019-07-08",
+    "geometryStatus": "準備組合のまちづくり検討範囲を概略トレース",
+    "geometryNote": "千代田区協議会資料の赤枠を道路・JR線で位置合わせした概略。約5.76ha。2019資料は約5.8ha、2026-02資料は約5.7ha。法定施行区域ではない。",
+    "tracedAreaSqm": 57591,
+    "sourceAreaHa": 5.8
+  },
+  "P": {
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            139.749618,
+            35.670868
+          ],
+          [
+            139.75178,
+            35.670485
+          ],
+          [
+            139.751598,
+            35.66987
+          ],
+          [
+            139.750053,
+            35.67014
+          ],
+          [
+            139.750112,
+            35.670445
+          ],
+          [
+            139.749554,
+            35.670563
+          ],
+          [
+            139.749618,
+            35.670868
+          ]
+        ]
+      ]
+    },
+    "sourceUrl": "https://www.city.chiyoda.lg.jp/documents/34067/r7-4shiryo-11.pdf#page=1",
+    "sourcePage": 1,
+    "sourceDate": "2026-03-26",
+    "geometryStatus": "都市計画審議会資料のA地区を概略トレース",
+    "geometryNote": "2026年3月の区都市計画審議会資料『配置計画図』でA地区約1.2haとして示された範囲。南西角のB地区約0.2haを除外した。図面を道路に合わせた概略線で、確定した施行区域や筆界ではない。",
+    "tracedAreaSqm": 12093,
+    "sourceAreaHa": 1.2
+  },
+  "R": {
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            139.746541,
+            35.701408
+          ],
+          [
+            139.747554,
+            35.700831
+          ],
+          [
+            139.747869,
+            35.700571
+          ],
+          [
+            139.747679,
+            35.700393
+          ],
+          [
+            139.747383,
+            35.700136
+          ],
+          [
+            139.746246,
+            35.700871
+          ],
+          [
+            139.746541,
+            35.701408
+          ]
+        ]
+      ]
+    },
+    "sourceUrl": "https://www2.jpx.co.jp/disc/90230/140120261030561209.pdf#page=42",
+    "sourcePage": 42,
+    "sourceDate": "2026-10-30",
+    "geometryStatus": "東京メトロ事業者資料の開発エリアを概略図化",
+    "geometryNote": "東京メトロの決算資料の赤枠を近傍の道路・街区に合わせた概略。確定施行区域ではない。",
+    "tracedAreaSqm": 9522,
+    "sourceAreaHa": 1.0
+  }
+}

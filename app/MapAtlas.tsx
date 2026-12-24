@@ -181,7 +181,7 @@ const URBAN_CHANGE_TIERS = [
 ];
 const REDEVELOPMENT_LAYER_IDS = [...URBAN_CHANGE_TIERS.flatMap(({ suffix }) => ["hit", "halo", "points"].map((kind) => `redevelopment-${kind}${suffix}`)), "redevelopment-label"];
 const REDEVELOPMENT_AREA_LAYER_IDS = ["redevelopment-areas-fill", "redevelopment-areas-line", "redevelopment-areas-label"];
-const REDEVELOPMENT_STUDY_LAYER_IDS = ["redevelopment-study-hit", "redevelopment-study-circle", "redevelopment-study-code", "redevelopment-study-label"];
+const REDEVELOPMENT_STUDY_LAYER_IDS = ["redevelopment-study-fill", "redevelopment-study-line", "redevelopment-study-hit", "redevelopment-study-circle", "redevelopment-study-code", "redevelopment-study-label"];
 const CHOKAI_AREA_LAYER_IDS = ["chokai-areas-fill", "chokai-areas-line", "chokai-areas-label"];
 const URBAN_CHANGE_IS_CHIYODA = ["in", "千代田区", ["coalesce", ["get", "w"], ""]];
 const URBAN_CHANGE_RADIUS = ["*", ["case", ["all", ["==", ["get", "category"], "legal_redevelopment"], ["!", ["has", "grossFloorArea"]]], 5,
@@ -208,7 +208,7 @@ const PLANNING_MOVEMENT_SOURCE = "https://www.city.chiyoda.lg.jp/";
 const SPECIAL_URGENT_AREA_SOURCE = "https://www.chisou.go.jp/tiiki/toshisaisei/kinkyuseibi_list/index.html";
 const CHOKAI_AREA_SOURCE = "https://www.city.chiyoda.lg.jp/koho/kurashi/volunteer/chokai-rengochokai/ichiran-kensaku/index.html";
 const REDEVELOPMENT_AREA_SOURCE = "https://www.city.chiyoda.lg.jp/documents/4346/r802saikaihatsu.pdf";
-const REDEVELOPMENT_STATUS_SOURCE = "https://gikai-chiyoda-tokyo.jp/katsudou/nittei/";
+const REDEVELOPMENT_STATUS_SOURCE = "https://gikai-chiyoda-tokyo.jp/about/nittei/files/20260227kanmachishiryou.pdf";
 
 const AREA_INTERACTIVE_LAYERS: Record<Exclude<AreaLayer, "none">, string[]> = {
   population: ["population-fill"],
@@ -234,7 +234,7 @@ const OVERLAY_INTERACTIVE_LAYERS: Partial<Record<OverlayKey, string[]>> = {
   specialZones: ["special-zones-hit"],
   redevelopment: [...URBAN_CHANGE_TIERS.flatMap(({ suffix }) => [`redevelopment-points${suffix}`, `redevelopment-hit${suffix}`]), "redevelopment-label"],
   redevelopmentAreas: ["redevelopment-areas-label", "redevelopment-areas-fill"],
-  redevelopmentStudy: ["redevelopment-study-label", "redevelopment-study-code", "redevelopment-study-hit"],
+  redevelopmentStudy: ["redevelopment-study-label", "redevelopment-study-code", "redevelopment-study-hit", "redevelopment-study-fill"],
   chokaiAreas: ["chokai-areas-label", "chokai-areas-fill"],
   chiyodaRegions: ["chiyoda-regions-label", "chiyoda-regions-fill"],
   functionalKaiwai: ["functional-kaiwai-fill"],
@@ -269,7 +269,7 @@ const DATASET_FILES: Record<DatasetKey, string> = {
   specialZones: "special-zones.json",
   redevelopment: "urban-change-projects.json",
   redevelopmentAreas: "redevelopment-areas.json",
-  redevelopmentStudy: "redevelopment-study-points.json",
+  redevelopmentStudy: "redevelopment-study.json",
   chokaiAreas: "chokai-areas.json",
   chiyodaRegions: "chiyoda-regions.json",
   functionalKaiwai: "functional-kaiwai.json",
@@ -568,7 +568,7 @@ const SPECIAL_ZONE_LEGEND = [
 
 const REDEVELOPMENT_LEGEND = [["市街地再開発事業", "#d1ad7c"], ["大規模建替え・新築", "#a7bcc4"], ["構想・都市計画提案（輪郭）", "#c6bdca"]];
 const REDEVELOPMENT_AREA_LEGEND = [["完了", "#6e93b6"], ["工事中", "#d45f58"], ["事業中", "#e69c3b"], ["都市計画決定", "#9a78bf"]];
-const REDEVELOPMENT_STUDY_LEGEND = [["検討中の参考位置", "#73569a"]];
+const REDEVELOPMENT_STUDY_LEGEND = [["資料で範囲を確認", "#73569a"], ["区域図未確認・参考位置", "#b5a4c6"]];
 
 const CHIYODA_REGION_LEGEND = [
   ["麹町・番町", "#f2b134"],
@@ -863,11 +863,12 @@ function detailFor(
       title: String(p.n ?? "市街地再開発事業"),
       rows: [
         { label: "現況図の番号", value: textValue(p.no) },
-        { label: "進捗", value: textValue(p.progress ?? p.status) },
+        { label: p.infoSourceDate ? `進捗（${String(p.infoSourceDate)}）` : "進捗", value: textValue(p.progress ?? p.status) },
         { label: "資料上の地区", value: textValue(p.infoProjectName) },
         { label: "諸元の対象", value: textValue(p.specScope) },
         { label: "所在地", value: textValue(p.address) },
         { label: "区域面積（計画）", value: p.areaHa == null ? "—" : `約${textValue(p.areaHa)} ha` },
+        { label: "都市計画上の施行区域面積", value: p.urbanPlanAreaHa == null ? "—" : `約${textValue(p.urbanPlanAreaHa)} ha` },
         { label: "延床面積（計画）", value: plannedFloor },
         { label: "最高高さ（計画、m）", value: plannedHeight },
         { label: "容積率（計画、%）", value: plannedFar },
@@ -876,27 +877,36 @@ function detailFor(
         { label: "整備後の建物", value: textValue(p.facility) },
         { label: "区域の作成", value: textValue(p.geometryMethod) },
       ].filter((row) => row.value !== "—"),
-      note: `${p.infoNote ? `${String(p.infoNote)} ` : ""}${p.note ? `${String(p.note)}。` : ""}面積・建物の値は資料時点の計画で、今後変わる可能性があります。表示区域は概略です。`,
+      note: `${p.infoNote ? `${String(p.infoNote)} ` : ""}${p.geometryNote ? `${String(p.geometryNote)} ` : ""}${p.note ? `${String(p.note)}。` : ""}面積・建物の値は資料時点の計画で、今後変わる可能性があります。表示区域は概略です。`,
       sources: [
         { label: "千代田区・市街地再開発事業地区の現況図", url: String(p.sourceUrl ?? REDEVELOPMENT_AREA_SOURCE) },
-        ...(p.infoSourceDate ? [{ label: `千代田区議会・資料一覧（地域まちづくりの動向、${String(p.infoSourceDate)}）`, url: String(p.infoSourceUrl ?? REDEVELOPMENT_STATUS_SOURCE) }] : []),
+        ...(p.infoSourceDate ? [{ label: `千代田区議会・地域まちづくりの動向（${String(p.infoSourceDate)}）`, url: String(p.infoSourceUrl ?? REDEVELOPMENT_STATUS_SOURCE) }] : []),
+        ...(p.individualMapUrl ? [{ label: String(p.individualMapLabel ?? "個別の区域図"), url: String(p.individualMapUrl) }] : []),
+        ...(p.urbanPlanRegisterUrl ? [{ label: "千代田区・都市計画資料（市街地開発事業）", url: String(p.urbanPlanRegisterUrl) }] : []),
         ...(p.geometrySourceUrl ? [{ label: "千代田区・公開空地GIS", url: String(p.geometrySourceUrl) }] : []),
       ],
     };
   }
   if (layerId.startsWith("redevelopment-study")) {
+    const hasOutline = Boolean(p.geometrySourceUrl);
     return {
-      eyebrow: "検討中の開発｜参考位置",
+      eyebrow: hasOutline ? "検討中の開発｜資料から図化した範囲" : "検討中の開発｜参考位置",
       title: String(p.n ?? "検討中の開発地区"),
       rows: [
         { label: "資料の記号", value: textValue(p.code) },
-        { label: "状況", value: "検討中" },
+        { label: "区資料の状況（2026-02）", value: "検討中" },
         { label: "所在地", value: textValue(p.address) },
-        { label: "区域面積（想定）", value: p.areaHa == null ? "—" : `約${textValue(p.areaHa)} ha` },
+        { label: "区資料の区域面積（2026-02）", value: p.areaHa == null ? "—" : `約${textValue(p.areaHa)} ha` },
+        { label: "個別図の対象面積", value: p.geometrySourceAreaHa == null ? "—" : `約${textValue(p.geometrySourceAreaHa)} ha` },
+        { label: "表示している範囲", value: textValue(p.geometryStatus) },
         { label: "今後の予定", value: textValue(p.schedule) },
       ].filter((row) => row.value !== "—"),
-      note: "位置は資料の丸印を地図に合わせた参考地点で、事業区域ではありません。面積などは検討段階の値で、変更される可能性があります。",
-      sources: [{ label: "千代田区・地域まちづくりの動向（2026-02-27、区議会資料一覧）", url: REDEVELOPMENT_STATUS_SOURCE }],
+      note: `${p.geometryNote ? `${String(p.geometryNote)} ` : hasOutline ? "個別資料の図を地図に合わせた概略範囲で、確定した施行区域ではありません。 " : "区域図を確認できていないため、資料の丸印に合わせた参考地点です。 "}面積などは各資料時点の値で、今後変わる可能性があります。`,
+      sources: [
+        { label: "千代田区議会・地域まちづくりの動向（2026-02-27）", url: REDEVELOPMENT_STATUS_SOURCE },
+        ...(p.geometrySourceUrl ? [{ label: `個別の区域図${p.geometrySourceDate ? `（${String(p.geometrySourceDate)}）` : ""}`, url: String(p.geometrySourceUrl) }] : []),
+        ...(p.geometrySupportUrl ? [{ label: String(p.geometrySupportLabel ?? "区域の照合資料"), url: String(p.geometrySupportUrl) }] : []),
+      ],
     };
   }
   if (layerId.startsWith("special-urgent-areas")) {
@@ -1671,7 +1681,7 @@ export function MapAtlas() {
           map.addSource("redevelopment-study", {
             type: "geojson",
             data: EMPTY_COLLECTION as never,
-            attribution: `検討中の開発地区の参考位置：千代田区 環境まちづくり部「地域まちづくりの動向」（2026-02-27）`,
+            attribution: `検討中の開発地区：千代田区 環境まちづくり部「地域まちづくりの動向」（2026-02-27）／個別の区域図は各地区の詳細を参照`,
           });
           map.addSource("chokai-areas", {
             type: "geojson",
@@ -2505,6 +2515,16 @@ export function MapAtlas() {
             },
           });
           map.addLayer({
+            id: "redevelopment-study-fill", type: "fill", source: "redevelopment-study",
+            layout: { visibility: "none" },
+            paint: { "fill-color": "#73569a", "fill-opacity": 0.28 },
+          });
+          map.addLayer({
+            id: "redevelopment-study-line", type: "line", source: "redevelopment-study",
+            layout: { visibility: "none" },
+            paint: { "line-color": "#694488", "line-width": 2.2, "line-dasharray": [3, 1.5] },
+          });
+          map.addLayer({
             id: "redevelopment-study-hit", type: "circle", source: "redevelopment-study",
             layout: { visibility: "none" },
             paint: { "circle-radius": 17, "circle-color": "#ffffff", "circle-opacity": 0 },
@@ -2512,7 +2532,7 @@ export function MapAtlas() {
           map.addLayer({
             id: "redevelopment-study-circle", type: "circle", source: "redevelopment-study",
             layout: { visibility: "none" },
-            paint: { "circle-radius": 11, "circle-color": "#fffdf8", "circle-stroke-color": "#73569a", "circle-stroke-width": 2.5 },
+            paint: { "circle-radius": 11, "circle-color": "#b5a4c6", "circle-stroke-color": "#73569a", "circle-stroke-width": 2.5 },
           });
           map.addLayer({
             id: "redevelopment-study-code", type: "symbol", source: "redevelopment-study",
@@ -2833,6 +2853,7 @@ export function MapAtlas() {
               rendered.find((item) => item.layer.id === "redevelopment-study-label") ??
               rendered.find((item) => item.layer.id === "redevelopment-study-code") ??
               rendered.find((item) => item.layer.id === "redevelopment-study-hit") ??
+              rendered.find((item) => item.layer.id === "redevelopment-study-fill") ??
               rendered.find((item) => item.layer.id === "chiyoda-regions-label") ??
               rendered.find((item) => !item.layer.id.startsWith("chiyoda-regions")) ??
               rendered[0];
@@ -3207,8 +3228,8 @@ export function MapAtlas() {
     if (overlays.heightDistricts) add("高度地区", "建物の高さを定める地域地区で、高度利用地区とは別制度。千代田区・中央区は指定なし。隣接4区の種別と数値指定を用途地域と合わせて確認。", meta?.heightDistrictDate ?? "2025-03-31", "東京都", "https://catalog.data.metro.tokyo.lg.jp/dataset/t000008d0000000028");
     if (overlays.specialZones) add("都市計画の特例（容積・再開発等）", "再開発等促進区は地区計画等、ほか3種は地域地区の指定区域。事業の進捗ではありません。後楽二丁目・田町駅東口の灰色の線は旧区域で、現行区域は未反映です。現行の計画図書は地物の詳細から確認できます。", `${meta?.specialZoneDate ?? "2024–2025"}元データ／変更情報：2026-11-01確認`, "東京都・各区公式資料", "https://catalog.data.metro.tokyo.lg.jp/dataset/t000008d0000000028");
     if (overlays.redevelopment) add("再開発・大規模建替え", "市街地再開発事業は市街地開発事業の一種。大規模建替え・都市計画提案と区別して参考位置の点で表示し、点は施行区域を示しません。環境計画書の公表区分は着工状況ではありません。位置・基準日は各点の詳細へ。", `区内：${meta?.urbanChangeDate ?? "2026-09-13"}整理／隣接区：2025-10-31時点（資料基準日は各点）`, "千代田区・東京都公式一覧／建築物環境計画書等をATLASで整理", "https://www.city.chiyoda.lg.jp/koho/machizukuri/kankyo/gaiyoichiran/index.html", "公式資料をATLASで整理");
-    if (overlays.redevelopmentAreas) add("市街地再開発区域", "区の現況図にある26地区を概略で表示。完了16地区と、2026年2月27日の資料で進捗を確認した10地区を色分けします。区域は概略で、諸元は資料時点の計画値です。", "区域：2026-02／進捗・諸元：2026-02-27", "千代田区・現況図／環境まちづくり部資料3", REDEVELOPMENT_AREA_SOURCE, "公式図を参照した概略線");
-    if (overlays.redevelopmentStudy) add("検討中の開発地区", "2026年2月27日の区資料で検討中とされた7地区。図面の丸印から推定した参考位置で、区域の広さや敷地境界を示しません。面積は資料時点の想定です。", "2026-02-27", "千代田区 環境まちづくり部・資料3", REDEVELOPMENT_STATUS_SOURCE, "公式図の参考位置");
+    if (overlays.redevelopmentAreas) add("市街地再開発区域", "区の現況図にある26地区を概略で表示。完了16地区と、2026年2月27日の資料で進捗を確認した10地区を色分けします。都市計画決定17地区は区資料の施行区域面積を詳細に併記。区域は概略で、諸元は資料時点の計画値です。", "区域：2026-02／進捗・諸元：2026-02-27", "千代田区・現況図／環境まちづくり部資料3／都市計画資料", REDEVELOPMENT_AREA_SOURCE, "公式図を参照した概略線");
+    if (overlays.redevelopmentStudy) add("検討中の開発地区", "2026年2月27日の区資料で検討中とされた7地区。個別の区域図がある地区はその概略範囲を表示し、区域図を確認できない地区は参考位置を表示。各図面の日付・範囲の意味は地区の詳細へ。", "区資料：2026-02-27／区域図：各地区の詳細参照", "千代田区・東京都・事業者の個別資料", REDEVELOPMENT_STATUS_SOURCE, "個別図の概略線・一部参考位置");
     if (overlays.chiyodaRegions) add("千代田区の7地域", "都市計画マスタープランの公式町丁目対応を町丁目境界へ結合。政策・まちづくり上の7地域。", meta?.chiyodaRegionDate ?? "2021-05", "千代田区", "https://www.city.chiyoda.lg.jp/documents/17862/toshimasu-4_2.pdf", "派生データ");
     if (overlays.functionalKaiwai) add("都市機能・文化の界隈", "古書店街、学生街、秋葉原電気街など、都市機能・文化の集積から見た16の界隈。", "公式ページ2025-06-06", "千代田区公式GIS「界隈」", OFFICIAL_ELEMENT_SOURCE);
     if (overlays.openSpaces) add("公開空地", "公式GISに掲載された公開空地。自由な利用の可否・条件は現地等で確認。", "公式ページ2025-06-06", "千代田区", OFFICIAL_ELEMENT_SOURCE);
@@ -3506,7 +3527,7 @@ export function MapAtlas() {
                         <p className="legend-note">千代田区の現況図から作成した概略区域です。</p>
                       )}
                       {group.title === "検討中の開発地区" && (
-                        <p className="legend-note">記号の位置は参考地点です。区域は示していません。</p>
+                        <p className="legend-note">破線は個別資料から図化した概略範囲、丸印は区域図未確認の参考位置です。</p>
                       )}
                     </div>
                   ))}

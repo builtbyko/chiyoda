@@ -1,7 +1,8 @@
 """Build approximate outlines for the 26 areas in Chiyoda's February 2026 map.
 
 Ten completed areas use matching site shapes in the ward's public GIS
-open-space layer. The other sixteen are traced from the colored outlines in
+open-space layer. Akihabara Station East follows an individual city planning
+council diagram. The other fifteen are traced from the colored outlines in
 the ward's one-page PDF and calibrated against eight GIS polygon centroids.
 All boundaries are approximate, not authoritative project polygons. The
 tracing points are in redevelopment-pdf-pixels.json, measured
@@ -22,6 +23,7 @@ OUTPUT = ROOT / "public/data/layers/redevelopment-areas.json"
 PDF_POINTS = ROOT / "scripts/data/redevelopment-pdf-pixels.json"
 OPEN_SPACES = ROOT / "public/data/layers/open-spaces.json"
 STATUS_SNAPSHOT = ROOT / "scripts/data/redevelopment-status-2026-02.json"
+INDIVIDUAL_GEOMETRIES = ROOT / "scripts/data/redevelopment-individual-geometries.json"
 PDF_URL = "https://www.city.chiyoda.lg.jp/documents/4346/r802saikaihatsu.pdf"
 GIS_URL = "https://www.city.chiyoda.lg.jp/koho/machizukuri/toshi/walkable/yoso-bumpujokyo.html"
 
@@ -84,6 +86,33 @@ STATUS_CODE_BY_AREA = {
     22: "E", 23: "N", 24: "A", 25: "D", 26: "B",
 }
 
+# Individual project diagrams are more useful for checking an outline than
+# the overview map. These are the corresponding council or Tokyo project sheets.
+INDIVIDUAL_MAPS = {
+    17: ("東京都・事業区域図", "https://www.toshiseibi.metro.tokyo.lg.jp/documents/d/toshiseibi/pdf_bosai_pdf_kushi_data_17#page=4"),
+    18: ("東京都・内神田一丁目地区の区域図", "https://www.toshiseibi.metro.tokyo.lg.jp/documents/d/toshiseibi/pdf_bosai_pdf_kushi_data_1_18"),
+    19: ("千代田区都市計画審議会・施行区域図", "https://www.city.chiyoda.lg.jp/documents/27053/6jigyokettei.pdf#page=4"),
+    20: ("千代田区都市計画審議会・施行区域図", "https://www.city.chiyoda.lg.jp/documents/27171/r3-1gian3.pdf#page=4"),
+    21: ("東京都・街区南地区の事業区域図", "https://www.toshiseibi.metro.tokyo.lg.jp/documents/d/toshiseibi/pdf_bosai_pdf_kushi_data_1_21#page=3"),
+    22: ("千代田区都市計画審議会・施行区域図", "https://www.city.chiyoda.lg.jp/documents/28221/r4-1gian1.pdf#page=5"),
+    23: ("千代田区都市計画審議会・施行区域図", "https://www.city.chiyoda.lg.jp/documents/30896/shiryo-5.pdf#page=4"),
+    24: ("千代田区都市計画審議会・施行区域図", "https://www.city.chiyoda.lg.jp/documents/30326/shiryo-6.pdf#page=4"),
+    25: ("千代田区都市計画審議会・計画図", "https://www.city.chiyoda.lg.jp/documents/30896/shiryo-8.pdf#page=4"),
+    26: ("千代田区都市計画審議会・施行区域図", "https://www.city.chiyoda.lg.jp/documents/32716/gian3.pdf#page=4"),
+}
+
+# The ward's urban planning register lists the legally planned redevelopment
+# areas. It has 17 of the 26 projects; non-urban-planning projects are omitted.
+# Values below are page numbers in the 20-page PDF and stated area in hectares.
+URBAN_PLAN_REGISTER_URL = "https://www.city.chiyoda.lg.jp/documents/31559/5-1.pdf"
+URBAN_PLAN_REGISTER = {
+    7: (4, 1.8), 1: (5, 2.3), 3: (6, 0.9), 4: (7, 2.5),
+    5: (8, 0.9), 8: (9, 1.0), 10: (10, 0.7), 12: (11, 2.2),
+    13: (12, 2.5), 16: (13, 0.5), 19: (14, 0.6), 20: (15, 0.7),
+    22: (16, 0.5), 24: (17, 1.7), 23: (18, 0.6), 25: (19, 1.1),
+    26: (20, 0.6),
+}
+
 
 def round_geometry(geom, *, simplify: bool = True):
     """Keep roughly decimetre resolution without oversized source polygons."""
@@ -96,12 +125,16 @@ def build() -> dict:
     pixels = json.loads(PDF_POINTS.read_text(encoding="utf-8"))
     open_spaces = json.loads(OPEN_SPACES.read_text(encoding="utf-8"))["features"]
     status_snapshot = json.loads(STATUS_SNAPSHOT.read_text(encoding="utf-8"))
+    individual_shapes = json.loads(INDIVIDUAL_GEOMETRIES.read_text(encoding="utf-8"))
     project_specs = {item["code"]: item for item in status_snapshot["projects"]}
     if len(project_specs) != 17 or any(code not in project_specs for code in STATUS_CODE_BY_AREA.values()):
         raise ValueError("Expected 17 distinct projects and the ten mapped ongoing districts")
     features = []
     for number, name, status, facility in AREAS:
-        if number in GIS_MATCHES:
+        if str(number) in individual_shapes:
+            geom = shape(individual_shapes[str(number)]["geometry"])
+            method = "個別の都市計画審議会図を図化"
+        elif number in GIS_MATCHES:
             matches = [f for f in open_spaces if f["properties"].get("計画名") == GIS_MATCHES[number]]
             if not matches:
                 raise ValueError(f"Missing public GIS shape for {number}: {name}")
@@ -124,10 +157,17 @@ def build() -> dict:
         }
         if number in GIS_MATCHES:
             properties["geometrySourceUrl"] = GIS_URL
+        if str(number) in individual_shapes:
+            properties["geometryNote"] = individual_shapes[str(number)]["geometryNote"]
+        if number in URBAN_PLAN_REGISTER:
+            register_page, register_area_ha = URBAN_PLAN_REGISTER[number]
+            properties["urbanPlanAreaHa"] = register_area_ha
+            properties["urbanPlanRegisterUrl"] = f"{URBAN_PLAN_REGISTER_URL}#page={register_page}"
         if facility:
             properties["facility"] = facility
         if number in STATUS_CODE_BY_AREA:
             spec = project_specs[STATUS_CODE_BY_AREA[number]]
+            individual_label, individual_url = INDIVIDUAL_MAPS[number]
             properties.update({
                 "progress": spec["status"],
                 "address": spec["address"],
@@ -141,6 +181,8 @@ def build() -> dict:
                 "infoSourceDate": status_snapshot["sourceDate"],
                 "infoSourceUrl": status_snapshot["sourceUrl"],
                 "infoSourcePage": spec["sourcePage"],
+                "individualMapLabel": individual_label,
+                "individualMapUrl": individual_url,
             })
             if number in (18, 21):
                 properties["infoProjectName"] = spec["officialName"]
@@ -149,6 +191,10 @@ def build() -> dict:
             elif number == 21:
                 properties["specScope"] = "内幸町一丁目地区全体。着色区域は街区南地区のみ"
                 properties["infoNote"] = "区域面積・延床面積・高さは内幸町一丁目地区全体の計画値で、地図で着色した街区南地区より広い範囲です。"
+            elif number == 23:
+                properties["specScope"] = "2026年2月資料の約1.0haは道路等を含む範囲。着色区域は北街区の再開発施行区域約0.6haの概略"
+                properties["infoNote"] = "区の個別計画図では第一種市街地再開発事業の施行区域を約0.6haとしています。2月資料の約1.0haと着色区域は対象範囲が異なります。"
+                properties["geometryNote"] = "現況図から図化した概略線の地図上の面積は約0.51haで、都市計画上の施行区域約0.6haより小さめです。正確な境界は個別の施行区域図を確認してください。"
         if number == 2:
             properties["note"] = "市街地再開発促進区域（現況図の注記）"
         features.append({"type": "Feature", "properties": properties, "geometry": round_geometry(geom)})

@@ -133,19 +133,42 @@ test("redevelopment areas cover every district on the ward's February 2026 map",
   assert.equal(features.filter(({ properties }) => properties.progress === "工事中").length, 3);
   assert.equal(features.filter(({ properties }) => properties.progress === "事業中").length, 4);
   assert.equal(features.filter(({ properties }) => properties.progress === "都市計画決定").length, 3);
-  assert.ok(features.slice(16).every(({ properties }) => properties.infoSourceDate === "2026-02-27" && properties.areaHa > 0));
+  assert.ok(features.slice(16).every(({ properties }) =>
+    properties.infoSourceDate === "2026-02-27" && properties.areaHa > 0 &&
+    properties.infoSourceUrl?.endsWith("20260227kanmachishiryou.pdf") &&
+    properties.individualMapUrl?.startsWith("https://")));
   assert.match(features[20].properties.infoNote, /地区全体.*街区南地区/);
+  assert.match(features[22].properties.specScope, /約1.0ha.*約0.6ha/);
+  assert.equal(features.filter(({ properties }) => properties.urbanPlanRegisterUrl).length, 17);
+  assert.equal(features[22].properties.urbanPlanAreaHa, 0.6);
+  assert.equal(features[22].properties.urbanPlanRegisterUrl,
+    "https://www.city.chiyoda.lg.jp/documents/31559/5-1.pdf#page=18");
+  const akihabara = features[25];
+  assert.match(akihabara.properties.geometryMethod, /都市計画審議会図/);
+  const ring = akihabara.geometry.coordinates[0];
+  const [lon0, lat0] = ring[0];
+  const squareDegrees = Math.abs(ring.slice(0, -1).reduce((sum, [lon, lat], index) => {
+    const [nextLon, nextLat] = ring[index + 1];
+    return sum + (lon - lon0) * (nextLat - lat0) - (nextLon - lon0) * (lat - lat0);
+  }, 0)) / 2;
+  const areaSqm = squareDegrees * (111_195 ** 2) * Math.cos(lat0 * Math.PI / 180);
+  assert.ok(areaSqm > 5_500 && areaSqm < 7_000, `Akihabara area: ${areaSqm}m²`);
   assert.ok(features.every(({ properties, geometry }) =>
     properties.n && properties.sourceUrl === "https://www.city.chiyoda.lg.jp/documents/4346/r802saikaihatsu.pdf" &&
     ["Polygon", "MultiPolygon"].includes(geometry.type) && geometry.coordinates.length > 0));
 });
 
-test("seven study projects are labeled reference points with source areas", async () => {
-  const layer = JSON.parse(await readFile(new URL("../public/data/layers/redevelopment-study-points.json", import.meta.url), "utf8"));
+test("seven study projects distinguish individual outlines from unresolved locations", async () => {
+  const layer = JSON.parse(await readFile(new URL("../public/data/layers/redevelopment-study.json", import.meta.url), "utf8"));
   assert.deepEqual(layer.features.map(({ properties }) => properties.code).sort(), ["F", "H", "I", "J", "P", "Q", "R"]);
   assert.ok(layer.features.every(({ properties, geometry }) =>
     properties.status === "検討中" && properties.areaHa > 0 && properties.sourceDate === "2026-02-27" &&
-    properties.locationQuality === "現況図の参考位置" && geometry.type === "Point"));
+    properties.sourceUrl?.endsWith("20260227kanmachishiryou.pdf") &&
+    ["Point", "Polygon", "MultiPolygon"].includes(geometry.type)));
+  assert.deepEqual(layer.features.filter(({ geometry }) => geometry.type !== "Point").map(({ properties }) => properties.code).sort(), ["F", "H", "I", "P", "R"]);
+  assert.deepEqual(layer.features.filter(({ geometry }) => geometry.type === "Point").map(({ properties }) => properties.code).sort(), ["J", "Q"]);
+  assert.ok(layer.features.filter(({ geometry }) => geometry.type !== "Point").every(({ properties }) =>
+    properties.geometrySourceUrl?.startsWith("https://") && properties.geometryNote));
 });
 
 test("map data includes the recommended reference layers", async () => {
